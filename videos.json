@@ -256,12 +256,28 @@
   "sec": 70
  },
  {
+  "id": "toon-orgchart",
+  "title": "Who really runs the office? Not Bob.",
+  "desc": "Kenji needs a room. The president says, “Ask Dana.” So does everybody else.\n\nThe chart shows who reports to whom. Ask a teammate, “Who really gets this done here?”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 50
+ },
+ {
   "id": "credit-stolen-politely",
   "title": "He said “we.” She did it alone.",
   "desc": "Two weekends of her work, and he even thanked the team. She gave a wonderful speech to the bathroom mirror.\n\nTake the credit back with a smile, in the same minute.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
   "ai": true,
   "kind": "Lesson",
   "sec": 57
+ },
+ {
+  "id": "toon-cleanno",
+  "title": "How to say no to your boss",
+  "desc": "Brad’s no has a dog, a knee and the moon in it. It ends in yes. Lena’s takes four seconds.\n\nTry: “I can’t on Saturday. I can have it to you Monday by noon.”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 51
  },
  {
   "id": "toon-hello",
@@ -272,6 +288,14 @@
   "sec": 65
  },
  {
+  "id": "toon-decides",
+  "title": "Everybody loves it. Nobody said yes.",
+  "desc": "The rocket is ready. Bob is waiting for the person who decides. Kenji brings a mirror.\n\nWhen everybody likes it and nothing moves, ask: “Who makes the final call, and by when?”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 56
+ },
+ {
   "id": "deadline-would-slip",
   "title": "Everybody knew it would be late. Except the client.",
   "desc": "The whole team knows the launch date won’t happen. “We’re working day and night,” they told her. She wrote down: on track.\n\nEarly bad news is good news. Send it before lunch.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
@@ -280,12 +304,28 @@
   "sec": 42
  },
  {
+  "id": "toon-cancel",
+  "title": "The meeting is done. Why are we still here?",
+  "desc": "It takes ten minutes to decide. There are fifty minutes left. Nobody knows how to leave.\n\nWhen it’s decided, say so out loud and give people back their time.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 45
+ },
+ {
   "id": "toon-asap",
   "title": "Everything is urgent. Then the printer is on fire.",
   "desc": "It’s nine in the morning, and every job is urgent. One of them is a lunch order.\n\nAsk one question: “What happens if this is late?” Often the answer is: nothing.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
   "kind": "Comedy",
   "sec": 69
+ },
+ {
+  "id": "toon-skip",
+  "title": "Coffee with your boss’s boss (he’s in the plant)",
+  "desc": "Arjun has coffee with his boss’s boss. His boss, Brad, is hiding in the plant.\n\nBring one good question: “What are you worried about this year?” And say one kind, true thing about your boss.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 46
  },
  {
   "id": "delegate-the-outcome",
