@@ -4,97 +4,735 @@
   "title": "“How are you?” is not a question",
   "desc": "Brad asked how he was. So Arjun told him about the knee. Both knees.\n\nIn many American offices, “How are you?” just means hello. “Good, you?” is hello back. If you really want to know, ask twice.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
-  "kind": "Comedy"
+  "kind": "Comedy",
+  "sec": 89
  },
  {
   "id": "toon-coffee",
   "title": "He brought slides to a coffee chat",
   "desc": "Brad wanted a coffee. Kenji prepared for three days.\n\nA coffee chat isn’t a test. Leave the slides at your desk and bring something about yourself. For Kenji, it was the trains.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
-  "kind": "Comedy"
+  "kind": "Comedy",
+  "sec": 88
  },
  {
   "id": "toon-sometime",
   "title": "“We should grab lunch sometime!” When?",
   "desc": "Arjun waited until December.\n\n“Sometime” is often just a friendly wave. If you’d like the lunch, send a day, a time and a place. Tacos help.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
-  "kind": "Comedy"
+  "kind": "Comedy",
+  "sec": 62
  },
  {
   "id": "answer-first",
   "title": "The CEO asked one question. He started in March.",
   "desc": "“Are we going to make the date?” The elevator came before the answer did.\n\nSay the answer first: yes, no, or a number. Then the one reason that matters, and the one thing that could still go wrong. Then ask if they want more.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
   "ai": true,
-  "kind": "Lesson"
+  "kind": "Lesson",
+  "sec": 35
  },
  {
   "id": "toon-reply",
   "title": "He replied all. To 4,000 people.",
   "desc": "Kenji wanted to thank Dana. Brad showed him the bigger button.\n\nThank one person. Only one. The space station has asked to be removed from this list.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
-  "kind": "Comedy"
+  "kind": "Comedy",
+  "sec": 80
  },
  {
   "id": "toon-quick",
   "title": "The longest “quick question” ever asked",
   "desc": "It all began last spring. The question was about a chair.\n\nPut the question first and the story after. Most of the time, nobody needs the story.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
-  "kind": "Comedy"
+  "kind": "Comedy",
+  "sec": 72
  },
  {
   "id": "needs-more-presence",
   "title": "“You need more presence.” What does that mean?",
   "desc": "It may be the foggiest feedback at work. Sometimes there’s something real underneath it, and you can ask.\n\n“Can you tell me a meeting where you saw it? What did I do?” Get one room and one day. Then you have something you can work on.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
   "ai": true,
-  "kind": "Lesson"
+  "kind": "Lesson",
+  "sec": 43
  },
  {
   "id": "toon-bob",
   "title": "“Call me Bob.” “Yes, SIR!”",
   "desc": "Arjun said “sir” for twelve years. His mouth has habits. So he practiced on the plant.\n\nWhen somebody senior offers a first name, use it. Once. Early. After that it gets easier.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
-  "kind": "Comedy"
+  "kind": "Comedy",
+  "sec": 66
  },
  {
   "id": "toon-mute",
   "title": "She had the answer. She was on mute.",
   "desc": "Mei knew how to save the company. It was a wonderful speech, and nobody heard it.\n\nSay the answer first. And check the button.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
-  "kind": "Comedy"
+  "kind": "Comedy",
+  "sec": 52
  },
  {
   "id": "brag-file",
   "title": "Your boss only remembers November",
   "desc": "It’s December, the form asks what you did this year, and your mind is empty.\n\nTen minutes every Friday: what did I finish, is there a number, did somebody say thank you, what did I learn? Call it the green notebook if “brag file” feels strange. No client names and no company secrets in it.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
   "ai": true,
-  "kind": "Lesson"
+  "kind": "Lesson",
+  "sec": 45
  },
  {
   "id": "toon-slides",
   "title": "Five minutes with the boss. Forty slides.",
   "desc": "Slide one: my name is Brad. Slide two: the history of paper. The question is on slide thirty-nine.\n\nStart with the question. Save the tree.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
-  "kind": "Comedy"
+  "kind": "Comedy",
+  "sec": 57
  },
  {
   "id": "toon-casual",
   "title": "“Dress casual,” they said",
   "desc": "Kenji wore his casual suit. Then Brad gave him some advice.\n\nNot sure what “casual” means where you work? Ask one person. Not Brad.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
-  "kind": "Comedy"
+  "kind": "Comedy",
+  "sec": 86
  },
  {
   "id": "toon-sandwich",
   "title": "“Great shoes!” (The report is all wrong.)",
   "desc": "Arjun had the best meeting ever. He missed the middle.\n\nSome bosses put the hard part between two compliments. Lift the bread and ask: “What’s the one thing to fix?”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
-  "kind": "Comedy"
+  "kind": "Comedy",
+  "sec": 63
  },
  {
   "id": "how-promotions-get-decided",
   "title": "Your promotion is decided in a room you’re not in",
   "desc": "Anil’s name came up. “Good guy. Quiet. Solid. Next.” It took eleven seconds.\n\nAsk your boss: “When my name comes up, what will you say? And what’s missing?” Then write those lines together.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
   "ai": true,
-  "kind": "Lesson"
+  "kind": "Lesson",
+  "sec": 48
+ },
+ {
+  "id": "boss-dinner",
+  "title": "The boss wants dinner. Tonight. Is it an order?",
+  "desc": "For him, the team dinner is a present. For her, the evening isn’t his to give.\n\nDecide what the evening is for. Then say yes, or no, kindly.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 34
+ },
+ {
+  "id": "toon-interesting",
+  "title": "Your boss said “Interesting!” That’s not a yes.",
+  "desc": "Bob called Lena’s idea “interesting,” so she called her mother with the good news. Then Lena baked the question into a cake.\n\n“Interesting” can mean yes, no, or not now. Ask which one: “Good interesting, or not-for-us interesting?”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 68
+ },
+ {
+  "id": "bosss-face",
+  "title": "The boss said 30 percent. It was 13.",
+  "desc": "Two people in the room know the number is wrong. One of them fixes it out loud, and the room goes very quiet.\n\nCorrect the number, not the person.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 40
+ },
+ {
+  "id": "toon-aboutme",
+  "title": "“Tell me about yourself.” So he brought slides.",
+  "desc": "Arjun started on the day he was born. By slide ninety-four, he’d reached high school.\n\nIn an interview, take one minute: what you do now, what you did before, and what you want next.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 70
+ },
+ {
+  "id": "calling-him-sir",
+  "title": "“Yes, sir. Dave, sir.”",
+  "desc": "For Rohan, “sir” is one small word of good upbringing. Dave hears a man standing on the other side of a wall.\n\nShow the respect in the work. Use the name.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 31
+ },
+ {
+  "id": "toon-circle",
+  "title": "“Let’s circle back!” Nine days later, he still was.",
+  "desc": "Lena asked for a yes or a no. Brad has been walking in circles ever since.\n\n“Circle back” has no end until you give it a day. Try: “Wednesday at ten? I only need a yes or a no.”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 65
+ },
+ {
+  "id": "compliment-he-didnt-trust",
+  "title": "“You’re a rock star!” What does she want?",
+  "desc": "Lisa was only being nice. Felix grew up where “not bad” was worth a call to his mother.\n\nBe specific, and people will believe you. Try “You saved us a day,” not “Super work!”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 28
+ },
+ {
+  "id": "toon-monday",
+  "title": "Nobody knows why we have this meeting",
+  "desc": "Every Monday at ten, they gather. Only Gary knows why, and Gary retired in 2011.\n\nIf nobody remembers what a meeting is for, ask what breaks if you stop. Then skip it twice and see.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 64
+ },
+ {
+  "id": "correcting-a-senior",
+  "title": "The expert is wrong by four inches. Do you say it?",
+  "desc": "He’s been building for thirty-five years, so he must have a reason. That’s how four inches of steel become everybody’s problem.\n\nGive the fact, and let them do the correcting.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 25
+ },
+ {
+  "id": "toon-sorry",
+  "title": "He doubled the sales. Then he said sorry.",
+  "desc": "Kenji says sorry to everybody. He even says it to the chair.\n\nSave “sorry” for mistakes. For everything else, try “thank you.” Not “sorry I’m late,” but “thanks for waiting.”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 70
+ },
+ {
+  "id": "credit-stolen-politely",
+  "title": "He said “we.” She did it alone.",
+  "desc": "Two weekends of her work, and he even thanked the team. She gave a wonderful speech to the bathroom mirror.\n\nTake the credit back with a smile, in the same minute.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 57
+ },
+ {
+  "id": "toon-hello",
+  "title": "One handshake. One hug. Eleven minutes.",
+  "desc": "Two good people try to say hello. One goes in for the hug, one goes down for the bow.\n\nThe first hand decides. Put yours out and say your name.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 65
+ },
+ {
+  "id": "deadline-would-slip",
+  "title": "Everybody knew it would be late. Except the client.",
+  "desc": "The whole team knows the launch date won’t happen. “We’re working day and night,” they told her. She wrote down: on track.\n\nEarly bad news is good news. Send it before lunch.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 42
+ },
+ {
+  "id": "toon-asap",
+  "title": "Everything is urgent. Then the printer is on fire.",
+  "desc": "It’s nine in the morning, and every job is urgent. One of them is a lunch order.\n\nAsk one question: “What happens if this is late?” Often the answer is: nothing.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 69
+ },
+ {
+  "id": "delegate-the-outcome",
+  "title": "“Make it blue. Not that blue.”",
+  "desc": "He explains every step, because that’s how his first boss helped him. The team would like him to just do it himself.\n\nTell them where. Let them find the road.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 41
+ },
+ {
+  "id": "toon-dish",
+  "title": "The email said “bring a dish.” His mother cooked for 90.",
+  "desc": "Nine people were coming to lunch. Arjun’s family cooked for three days. Brad brought ice.\n\nOne dish is plenty. Bring something you love, and tell the story behind it.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 82
+ },
+ {
+  "id": "dinner-first",
+  "title": "The second dinner. Still nobody has mentioned the contract.",
+  "desc": "Nineteen dishes, and questions about his children. “When do we start?” It started when he got out of the car.\n\nThey aren’t wasting your time. They’re reading you.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 28
+ },
+ {
+  "id": "toon-acronym",
+  "title": "“Send me the KPI by EOD!” Was that English?",
+  "desc": "It’s Mei’s first week, and she’s learning the language. Bob has been to forty QBRs, and he has a question too.\n\nAsk what the letters mean while you’re new. In a year, you’ll have to nod forever.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 66
+ },
+ {
+  "id": "do-the-needful",
+  "title": "“Kindly do the needful.” Do the what?",
+  "desc": "Every word of it is English. To him, it’s polite and complete. To her, it sounds like a letter from a very old bank.\n\nSay what you need, and by when. Nobody should have to guess.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 37
+ },
+ {
+  "id": "toon-notbad",
+  "title": "She said “not bad.” He went home.",
+  "desc": "Brad made the best slide of his life. Lena gave him the highest praise she knows.\n\nIf it’s great, say “great,” out loud. Then say exactly which part.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 67
+ },
+ {
+  "id": "fast-faster",
+  "title": "10:00 pm: a message. 10:04 pm: “Did you see it?”",
+  "desc": "For one of them, speed is energy. For the other, it’s ten at night.\n\nNot everything is on fire. Say which one is.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 45
+ },
+ {
+  "id": "toon-camera",
+  "title": "A professional, from the waist up",
+  "desc": "It’s a big client call with the cameras on. Bob is a forehead, and Brad forgot something important.\n\nPut the light in front of you and the camera at eye level. And wear pants.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 63
+ },
+ {
+  "id": "feedback-sixty-seconds",
+  "title": "She waited eight months to tell him",
+  "desc": "He interrupted a client in March. It’s November. “Which one?”\n\nFeedback takes a minute while it’s fresh: what I saw, what it did, what next.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 36
+ },
+ {
+  "id": "toon-optional",
+  "title": "The party is “optional.” You had to be there.",
+  "desc": "Mei stayed home, because the party was optional. The next day, everybody was talking about the llama.\n\nGo for one hour, say hello to three people, then go home. People remember that you came.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 81
+ },
+ {
+  "id": "first-ninety-days",
+  "title": "Your first week, and you have six changes?",
+  "desc": "“At my old company, we did it differently.” Nobody said anything. Somebody’s pen clicked.\n\nListen first. Fix one small thing. Then speak.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 39
+ },
+ {
+  "id": "toon-baseball",
+  "title": "“Give me a ballpark number!” A what?",
+  "desc": "Somebody wants a home run. Somebody else wants all the bases covered. It’s a meeting about printers.\n\nA “ballpark number” is a rough guess, right now. Give one, and offer the exact number later.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 69
+ },
+ {
+  "id": "head-wobble",
+  "title": "Was that a yes?",
+  "desc": "She explained the process for eleven minutes. He moved his head in a small, warm figure of eight.\n\nWhen the head is unclear, let the mouth be clear. Say “yes, I’ve got it” out loud.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 41
+ },
+ {
+  "id": "toon-name",
+  "title": "“Coffee for Oregano!”",
+  "desc": "One coffee, one name. Arjun, Argon, Origin, Oregano.\n\nSay your name slowly, once, and give people a hook: “Ar-June, like the month.” Most people want to get it right.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 64
+ },
+ {
+  "id": "how-are-you",
+  "title": "“How are you?” He told the truth. Steve was gone.",
+  "desc": "He wasn’t being rude, and he wasn’t lying. Over the years, the question has worn down like a coin.\n\nAnswer in three words. Then ask them.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 35
+ },
+ {
+  "id": "toon-vacation",
+  "title": "He took the printer on vacation",
+  "desc": "Brad is on the beach, and he’s still on a call. Lena left for three weeks and left a list.\n\nBefore you go, leave two things: the date you’re back, and one person who can help. Then really leave.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 80
+ },
+ {
+  "id": "ill-try",
+  "title": "“I’ll try.” “Awesome! Friday it is.”",
+  "desc": "She said no, as clearly as good manners allow. He heard yes, and he’s already told the client.\n\nGive them the no. Then give them a date.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 32
+ },
+ {
+  "id": "toon-pizza",
+  "title": "Seven people. One pizza. Nobody decides.",
+  "desc": "Everybody is “open to anything.” Now there’s a pizza committee.\n\nName one person to decide. Everybody else gets one wish.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 64
+ },
+ {
+  "id": "leaving-at-five",
+  "title": "Five o’clock. He closes the laptop. “Must be nice.”",
+  "desc": "For him, leaving on time is proof that he worked well. For her, the evening is where you show that you belong.\n\nSay when you’re back, not only that you’re gone.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 31
+ },
+ {
+  "id": "toon-silence",
+  "title": "He said nothing. The price kept falling.",
+  "desc": "Kenji is buying a car, and he has a toffee in his mouth. The salesman can’t stand the quiet.\n\nSay your number, then stop talking. The silence feels longer to you than it is.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 75
+ },
+ {
+  "id": "managing-a-former-peer",
+  "title": "Friday: my friend. Monday: my boss.",
+  "desc": "They’d shared a desk, a lunch and a lot of opinions. And they’d both wanted the job.\n\nSay the strange part out loud, in the first week.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 36
+ },
+ {
+  "id": "toon-awesome",
+  "title": "Awesome like a sandwich, or awesome like a budget?",
+  "desc": "In this office, everything is awesome. Even the fire alarm. So when Lena’s project was only “fine,” there was a small funeral.\n\n“Awesome!” doesn’t tell you much. Ask: “What would you change?”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 80
+ },
+ {
+  "id": "managing-someone-older",
+  "title": "How do you give your uncle a deadline?",
+  "desc": "In her language, you’d call a man his age “uncle.” But he didn’t need her to be older. He needed her to be clear.\n\nRespect the years. Still lead the work.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 34
+ },
+ {
+  "id": "toon-no",
+  "title": "Five people said no. Nobody said “no.”",
+  "desc": "“Love the energy!” “Let’s put a pin in it!” “It’s on our radar!” Arjun only wanted a coffee machine.\n\nWhen a no arrives with a smile, ask kindly: “Is that a no for now?”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 72
+ },
+ {
+  "id": "may-be-difficult",
+  "title": "“It may be difficult.” He just said no.",
+  "desc": "“Difficult is fine! We love difficult!” For him, that was very direct. He even felt a little rude.\n\nListen for the no that arrives politely dressed.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 32
+ },
+ {
+  "id": "toon-space",
+  "title": "He stepped closer. She reversed into the parking lot.",
+  "desc": "Bob likes to talk, from very near. Lena likes to talk from Canada.\n\nAround here, about an arm’s length is comfortable. If somebody steps back, let them.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 66
+ },
+ {
+  "id": "meeting-after-meeting",
+  "title": "Everybody nodded. The real meeting was in the hallway.",
+  "desc": "He thinks they’re talking behind his back. In fact, they’re taking care of his plan.\n\nDo the meeting before the meeting. Talk to people one by one, before the big one.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 31
+ },
+ {
+  "id": "toon-interrupt",
+  "title": "She had the answer on Tuesday. They stopped talking on Friday.",
+  "desc": "Brad and Bob are talking about the printer. And the moon. And a boat. Mei knows what’s wrong.\n\nPeople don’t stop, but they do breathe. Say their name, then: “One thing.”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 71
+ },
+ {
+  "id": "mentor-sponsor-coach",
+  "title": "Three great mentors. Five years. Same job.",
+  "desc": "She had a full notebook of good advice. What she didn’t have was somebody who’d say her name in the room.\n\nA mentor talks to you. A sponsor talks about you.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 31
+ },
+ {
+  "id": "toon-tip",
+  "title": "One muffin. Tip 30 percent?",
+  "desc": "“It’s just going to ask you a question.” The whole line is watching.\n\nAt a restaurant table, people usually tip about 20 percent. At a counter, it’s your choice.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 62
+ },
+ {
+  "id": "oldest-speaks-first",
+  "title": "She knew the new name was a bad word",
+  "desc": "The whole table agreed with the oldest man. The youngest person at the end knew something nobody had asked about.\n\nGive the youngest voice a safe door.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 41
+ },
+ {
+  "id": "toon-bbq",
+  "title": "“Just bring yourself!” So he did.",
+  "desc": "A barbecue in the wild. Nine potato salads, and nobody has the buns.\n\nAsk, “What can I pick up on the way?” and bring something small. Buns are always a good idea.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 76
+ },
+ {
+  "id": "one-on-one",
+  "title": "“Project A? Fine. Project B? Fine.” Then he quit.",
+  "desc": "Every Tuesday, they both hoped the other one would get sick. She was very surprised when he left.\n\nIt’s their meeting. You bring the ears.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 32
+ },
+ {
+  "id": "toon-five",
+  "title": "“Give me five minutes.” It was forty.",
+  "desc": "Brad says he’s almost there. On the phone, there’s water running.\n\n“Five minutes” isn’t a time. Ask for a clock time: “Can we start at 10:15?”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 79
+ },
+ {
+  "id": "passed-over",
+  "title": "He trained Kevin. Kevin got the job.",
+  "desc": "He said congratulations, and he even shook hands. Then he found a stairwell.\n\nDon’t decide anything on the first day. Later, ask three words: “What decided it?”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 41
+ },
+ {
+  "id": "toon-demo",
+  "title": "The robot never spills. Then the client asked for milk.",
+  "desc": "It’s the big demo of the coffee robot. What could go wrong?\n\nWhen it goes wrong, stay calm and say: “That wasn’t the plan. Here’s what you were about to see.”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 69
+ },
+ {
+  "id": "perfect-and-late",
+  "title": "Perfect. And two weeks late.",
+  "desc": "There’s not one scratch on it. The client signed with somebody else on Tuesday, after seeing a cardboard box with tape on it.\n\nShow it ugly. Show it early.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 43
+ },
+ {
+  "id": "toon-wave",
+  "title": "They waved for three years. It was eleven steps.",
+  "desc": "Mei and her neighbor have waved nine hundred times. Neither knows the other’s name.\n\nWalk over and say your name. Two minutes is plenty. Cookies help.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 70
+ },
+ {
+  "id": "performance-image-exposure",
+  "title": "She did everything right. One promotion in six years.",
+  "desc": "She came first, left last, and never made the same mistake twice. Hardly anybody above her knew.\n\nGood work gets you in. Being known moves you up.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 64
+ },
+ {
+  "id": "toon-warmup",
+  "title": "Ten minutes about the weather. No meeting.",
+  "desc": "A thirty-minute meeting begins with the weather. Somebody bought a hat. Then the time ran out.\n\nAsk one friendly question, then say: “Two things today.” Most people are relieved.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 70
+ },
+ {
+  "id": "plan-before-the-plan",
+  "title": "“We’ll fix it as we go!” She thought he was joking.",
+  "desc": "The meeting starts at nine. By nine twenty, half the room wants to build something, and she’d like to talk about the plan.\n\nAgree on how to decide before you decide.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 29
+ },
+ {
+  "id": "toon-subject",
+  "title": "He sent an email called “Hi.” Nobody opened it.",
+  "desc": "There’s free cake in the kitchen until three. Nobody knows, because the email is called “Hi.”\n\nPut the point in the title: “Yes or no by Friday: two new printers.” Put the cake in the title.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 74
+ },
+ {
+  "id": "praise-that-isnt-empty",
+  "title": "“Okay. Good.” She thinks he hates her.",
+  "desc": "She stayed until ten and saved the launch. From him, two words were a parade.\n\nSay what they did, and what it changed.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 42
+ },
+ {
+  "id": "toon-network",
+  "title": "He met 90 people. She talked to one.",
+  "desc": "Four hundred people, one cheese table. Brad is handing out cards. Kenji found the person hiding next to the cheese.\n\nFind one person who’s alone and ask what brought them. One real talk beats ninety cards.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 70
+ },
+ {
+  "id": "praise-the-team",
+  "title": "“Oh, I did very little.” They believed her.",
+  "desc": "Where she grew up, you make your part smaller and the listener adds the rest. Here, nobody adds.\n\nThank the team. Then say your part.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 40
+ },
+ {
+  "id": "toon-toast",
+  "title": "“Just say a few words!” It’s been an hour.",
+  "desc": "Gary is retiring. Brad has begun with a Tuesday, and he wants to explain what a Tuesday is.\n\nOne story, one wish, and raise your glass. Thirty seconds is plenty.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 70
+ },
+ {
+  "id": "quiet-team-member",
+  "title": "She found the mistake. Nobody knew, because she said “It’s fine.”",
+  "desc": "He called on her without a warning. There were two full pages of notes in front of her.\n\nGive quiet people the question before the meeting.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 33
+ },
+ {
+  "id": "toon-offline",
+  "title": "“Let’s take it offline.” Nobody ever came back.",
+  "desc": "A question went offline. Gary has been there so long, he’d like to know what year it is.\n\nGive it a time: “Sure. Ten minutes, today?” That’s the difference between later and never.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 73
+ },
+ {
+  "id": "reading-the-air",
+  "title": "He said goodnight. The room got colder.",
+  "desc": "“Is something wrong?” “No, no. Everything is fine.” Nobody had told him there was anything to notice.\n\nIf you need something, say it once, in words, today.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 38
+ },
+ {
+  "id": "toon-thumb",
+  "title": "Your profile gets eight seconds. Lose the fish.",
+  "desc": "A thumb in the wild. Passionate ninja guru: next. Man with a fish: next.\n\nSay what you did, and how big it was: “I fixed the printers for 900 people.”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 66
+ },
+ {
+  "id": "self-review",
+  "title": "She built the system. Her review said she “helped.”",
+  "desc": "She thought her boss would smile and say, “She’s too modest.” But he has fourteen of these to read.\n\nAnswer one question: what changed because of me? Say that.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 37
+ },
+ {
+  "id": "toon-unread",
+  "title": "“Loved it!” Nobody read it.",
+  "desc": "Kenji sent a document on Monday. The ending made somebody cry. It’s a list of printers.\n\nGive people two minutes to read page one together, in the room. Nobody is embarrassed, and now everybody has read it.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 72
+ },
+ {
+  "id": "silence-after-questions",
+  "title": "“Any questions?” Silence. “Perfect!”",
+  "desc": "There are four questions in that room, and two of them are serious.\n\nSilence isn’t a yes. Ask it again, smaller.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 34
+ },
+ {
+  "id": "toon-plusone",
+  "title": "“You + 1.” So he brought his dentist.",
+  "desc": "Brad has a new house and eight chairs. Everybody’s plus one brought a plus one.\n\n“Plus one” means you and one other person. If you have more, ask first.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 62
+ },
+ {
+  "id": "that-is-wrong",
+  "title": "“That is wrong.” He was talking about the metal.",
+  "desc": "She’d worked on it for three weeks. He looked at it for four seconds. Where he learned his trade, a clear correction is a gift.\n\nSay it straight, and say who you’re for.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 29
+ },
+ {
+  "id": "toon-cash",
+  "title": "He sold a million robots. He can’t buy lunch.",
+  "desc": "Bob is rich, on paper. The customers pay in ninety days, and the parts have to be paid for today.\n\nA sale isn’t cash yet. Ask: “Can we get part of it up front?”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 74
+ },
+ {
+  "id": "title-on-the-card",
+  "title": "He gave her his card with two hands. She sat on it.",
+  "desc": "For her, it’s a piece of paper with a phone number. For him, it’s twenty years of work.\n\nFind out who decides. It may not be the biggest title.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 34
+ },
+ {
+  "id": "toon-forecast",
+  "title": "“How does the quarter look?” “Great!”",
+  "desc": "Every Monday, Brad asks his crystal ball. The crystal ball says great.\n\nTry: “Six are sure, two are maybe, and here’s what could go wrong.” It sounds smaller, but people learn to trust it.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 69
+ },
+ {
+  "id": "unasked-question",
+  "title": "“Clear?” “Yes.” It was not clear.",
+  "desc": "He was being polite, so he worked it out by himself for nine days. It’s a beautiful piece of work, and it’s the wrong one.\n\nA small question today is cheaper than a big one in March.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 34
+ },
+ {
+  "id": "toon-margin",
+  "title": "We sold more. We made less. Here’s why.",
+  "desc": "Ten off because he’s nice. Free shipping because he’s far. And a free hat.\n\nIf sales go up and profit goes down, take one order and go through it line by line.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 67
+ },
+ {
+  "id": "we-will-consider",
+  "title": "“We will consider it.” Did they just say no?",
+  "desc": "“They’re considering it! That’s huge!” But he’d breathed in slowly through his teeth, and she didn’t know that was an answer.\n\nAsk what would have to change.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 37
+ },
+ {
+  "id": "toon-recruiter",
+  "title": "“I’m flexible!” So is everybody.",
+  "desc": "What you say, and what the recruiter hears. She has forty jobs and six minutes.\n\nPick one thing: “I fix slow factories. Texas or Ohio.” Now she knows which job to call you about.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 65
+ },
+ {
+  "id": "why-they-push-back",
+  "title": "“I don’t think that’ll work.” She said it to the boss.",
+  "desc": "He looked around to see who she was talking to. She wasn’t attacking him. She was helping.\n\nThank the first person who disagrees.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 45
+ },
+ {
+  "id": "yes-that-cost-a-million",
+  "title": "“Yes. Absolutely.” It cost a million.",
+  "desc": "It took him one second to say, and it felt wonderful. That night, he told the engineers.\n\nA yes you can’t keep is only a slow no.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nA made-up story. Voices and pictures made with AI.\n\n#career #worklife #leadership",
+  "ai": true,
+  "kind": "Lesson",
+  "sec": 76
  }
 ]

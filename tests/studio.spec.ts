@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 /** Uprooters Studio : the owner's tool that puts videos on the YouTube channel. Google is played by this file. */
 const ID = "123-abc.apps.googleusercontent.com", ALL = "youtube.upload youtube.readonly yt-analytics.readonly".split(" ").map((s) => "https://www.googleapis.com/auth/" + s).join(" ");
-type Sent = { snippet: { title: string; description: string }; status: { privacyStatus: string; publishAt: string; selfDeclaredMadeForKids: boolean; containsSyntheticMedia: boolean } };
+type Sent = { snippet: { title: string; description: string; tags: string[]; categoryId: string }; status: { privacyStatus: string; publishAt: string; selfDeclaredMadeForKids: boolean; containsSyntheticMedia: boolean } };
 type Item = { id: string; snippet: { title: string; publishedAt?: string }; status: { privacyStatus: string; publishAt?: string }; statistics?: { viewCount: string } };
 
 async function google(page: Page, o: { have?: Item[]; stopAfter?: number; scope?: string; noLocation?: boolean; rows?: unknown[] } = {}) {
@@ -17,8 +17,8 @@ async function google(page: Page, o: { have?: Item[]; stopAfter?: number; scope?
     if (u.pathname.endsWith("/playlistItems")) return json({ items: have.map((h) => ({ contentDetails: { videoId: h.id } })) });
     if (u.pathname.endsWith("/reports")) return json({ rows: o.rows ?? [] });
     if (u.pathname.includes("/upload/")) {
-      if (q.method() === "PUT") { bytes.push(q.postDataBuffer()?.length ?? 0); return json({ id: "new" + sent.length, status: { privacyStatus: "private", publishAt: sent.at(-1)!.status.publishAt } }); }
-      if (u.searchParams.get("uploadType") === "multipart") return json({ id: "multi" + sent.length, status: { privacyStatus: "private", publishAt: sent.at(-1)!.status.publishAt } });
+      if (q.method() === "PUT") { bytes.push(q.postDataBuffer()?.length ?? 0); return json({ id: "new" + sent.length, status: { privacyStatus: sent.at(-1)!.status.privacyStatus, publishAt: sent.at(-1)!.status.publishAt } }); }
+      if (u.searchParams.get("uploadType") === "multipart") return json({ id: "multi" + sent.length, status: { privacyStatus: sent.at(-1)!.status.privacyStatus, publishAt: sent.at(-1)!.status.publishAt } });
       if (sent.length === o.stopAfter) return json({ error: { code: 403, message: "x", errors: [{ reason: "quotaExceeded" }] } }, 403);
       sent.push(q.postDataJSON()); return json({}, 200, o.noLocation ? {} : { Location: "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=1" });
     }
@@ -38,7 +38,7 @@ test("connects, then schedules every video once, a day apart, private until its 
   await page.getByRole("button", { name: "Schedule 14 videos" }).click();
   expect(g.sent).toHaveLength(0);                                     // the first tap only asks
   await page.getByRole("button", { name: "Yes, send to Uprooters Club" }).click();
-  await expect(page.locator("#say")).toContainText("14 videos are scheduled", { timeout: 25_000 });
+  await expect(page.locator("#say")).toContainText("Done: 14 scheduled", { timeout: 25_000 });
   expect(g.sent).toHaveLength(14); expect(Math.min(...g.bytes)).toBeGreaterThan(500_000);
   g.sent.forEach((s, i) => {
     expect(s.status).toMatchObject({ privacyStatus: "private", selfDeclaredMadeForKids: false });
@@ -47,7 +47,7 @@ test("connects, then schedules every video once, a day apart, private until its 
   });
   expect(g.sent.filter((s) => s.status.containsSyntheticMedia)).toHaveLength(4);
   expect(new Set(g.sent.map((s) => s.snippet.title)).size).toBe(14);
-  await expect(page.getByRole("button", { name: "All scheduled" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Nothing picked yet" })).toBeDisabled();
   expect(g.strangers).toEqual([]); expect(errors).toEqual([]);
   expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).not.toContain('"T"');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -70,7 +70,7 @@ test("a daily limit stops it cleanly and says what to do; the rest wait", async 
 
 test("works when the browser hides the upload address, and an edited title is the one sent", async ({ page }) => {
   const g = await google(page, { noLocation: true, stopAfter: 1 }); await connect(page);
-  const one = page.locator("article").first(); await one.getByText("Change the words").click(); await one.getByLabel("Title").fill("My <own> title"); await one.getByLabel("Title").blur();
+  const one = page.locator("article").first(); await one.getByText("See or change what YouTube gets").click(); await one.getByLabel("Title").fill("My <own> title"); await one.getByLabel("Title").blur();
   await page.getByRole("button", { name: "Schedule 14 videos" }).click(); await page.getByRole("button", { name: /^Yes/ }).click();
   await expect(page.locator("#say")).toContainText("1 scheduled", { timeout: 15_000 }); expect(g.sent[0].snippet.title).toBe("My own title");
 });
@@ -89,4 +89,32 @@ test("results name a winner only after two weeks and 100 views", async ({ page }
   await connect(page); await expect(page.locator("#who")).toHaveText("Uprooters Club"); await page.getByRole("button", { name: "Results" }).click();
   await expect(page.locator("#advice")).toContainText("“Loved”"); await expect(page.locator("#rn")).toContainText("3 public videos, 1,059 views, 7 new subscribers");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("post one now, schedule two, leave the rest: each goes exactly where it was put, with every field filled", async ({ page }) => {
+  const g = await google(page); await connect(page);
+  await expect(page.locator("article")).toHaveCount(92);
+  await page.getByRole("button", { name: "Clear all of these" }).click(); await expect(page.getByRole("button", { name: "Nothing picked yet" })).toBeDisabled();
+  const at = (n: number) => page.locator("article").nth(n);
+  await at(20).getByRole("button", { name: "Post now" }).click(); await at(3).getByRole("button", { name: "Schedule" }).click(); await at(30).getByRole("button", { name: "Schedule" }).click();
+  await expect(at(30).locator(".st")).toContainText("Planned for"); await expect(at(0).locator(".st")).toHaveText("Not picked");
+  const titles = await Promise.all([20, 3, 30].map((n) => at(n).locator("h2").innerText()));
+  await page.reload(); await page.getByRole("button", { name: "Connect with Google" }).click();            // the choices are kept
+  await page.getByRole("button", { name: "Post 1 now, schedule 2" }).click(); await expect(page.locator("#say")).toContainText("1 video will be public"); expect(g.sent).toHaveLength(0);
+  await page.getByRole("button", { name: /^Yes/ }).click(); await expect(page.locator("#say")).toContainText("Done: 1 posted, 2 scheduled", { timeout: 15_000 });
+  expect(g.sent.map((s) => s.snippet.title)).toEqual(titles);
+  expect(g.sent.map((s) => [s.status.privacyStatus, !!s.status.publishAt])).toEqual([["public", false], ["private", true], ["private", true]]);
+  for (const s of g.sent) { expect(s.snippet.description.length).toBeGreaterThan(150); expect(s.snippet.tags.length).toBeGreaterThan(5); expect(["23", "27"]).toContain(s.snippet.categoryId); expect(typeof s.status.containsSyntheticMedia).toBe("boolean"); }
+  await expect(at(20).locator(".st")).toHaveText("Public on your channel");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("every video in the list has its film in the app, a cover, and words YouTube accepts", async ({ request }) => {
+  const list = await (await request.get("/Uprooters-studio/videos.json")).json() as { id: string; title: string; desc: string; kind: string; ai: boolean }[];
+  expect(new Set(list.map((v) => v.title)).size).toBe(list.length);
+  await Promise.all(list.map(async (v) => {
+    expect(v.title.length, v.id).toBeLessThanOrEqual(100); expect(v.title + v.desc, v.id).not.toMatch(/[<>]/); expect(v.desc, v.id).toContain("uprootersclub.com"); expect(v.ai, v.id).toBe(v.kind === "Lesson");
+    expect((await request.get(`/Uprooters-studio/${v.id}.jpg`)).status(), v.id).toBe(200);
+    expect((await request.head(`https://uprootersclub.com/watch/clip/${v.id}.mp4`)).status(), v.id).toBe(200);
+  }));
 });

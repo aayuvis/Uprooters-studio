@@ -96,7 +96,12 @@ const live = (v) => onYouTube.find((o) => o.id === posted()[v.id]?.yt) ?? onYouT
 const pad = (n) => String(n).padStart(2, "0"), ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 function firstDay() { const last = Math.max(0, ...onYouTube.map((o) => Date.parse(o.status.publishAt ?? 0) || 0)), d = new Date(Math.max(Date.now(), last)); d.setDate(d.getDate() + 1); return ymd(d); }
 const slot = (i) => { const [y, m, d] = ($("start").value || firstDay()).split("-").map(Number), [h, n] = ($("time").value || "09:00").split(":").map(Number); return new Date(y, m - 1, d + i, h, n); };
-const waiting = () => videos.filter((v) => !live(v) && !v.off);
+const picked = (k) => videos.filter((v) => !live(v) && v.pick === k), waiting = () => picked("plan");
+const FIRST = 14;                                   // what is picked before the owner has chosen anything
+const shown = () => videos.filter((v) => ({ all: true, Comedy: v.kind === "Comedy", Lesson: v.kind === "Lesson", picked: !live(v) && v.pick !== "no", up: !!live(v) })[view]);
+let view = "all";
+const count = (n) => (n === 1 ? "1 video" : n + " videos"), length = (s) => (s ? `${Math.floor(s / 60)}:${pad(s % 60)}` : "");
+const tags = (v) => [...new Set([...(v.desc.match(/#\w+/g) ?? []).map((t) => t.slice(1)), "uprooters club", "american work culture", "office culture", "career advice", ...(v.kind === "Comedy" ? ["office comedy"] : [])])];
 $("time").value = keep.get("time") || "09:00";
 $("time").onchange = () => { keep.set("time", $("time").value); paint(); };
 $("start").onchange = () => { $("start").dataset.mine = "1"; paint(); };
@@ -106,20 +111,38 @@ function paint() {
   $("who").textContent = channel ? channel.name : "Not connected";
   $("off").hidden = !!channel; $("on").hidden = !channel; $("ch").textContent = channel ? "Connected" : "Connect your channel";
   if (channel) $("on").replaceChildren(el("div", { className: "chan" }, channel.pic ? el("img", { src: channel.pic, alt: "", width: 64, height: 64, referrerPolicy: "no-referrer" }) : "", el("div", {}, el("h2", { textContent: channel.name }), el("p", { textContent: "Videos will go to this channel. If it’s the wrong one, switch before you schedule anything." }))), el("div", { className: "row" }, el("button", { className: "go", textContent: "Go to the videos", onclick: () => show("videos") }), el("button", { textContent: "Switch channel", onclick: () => connect(true) })));
-  const w = waiting(), n = w.length; $("all").disabled = busy || !n; $("all").textContent = !channel ? "Connect first" : busy ? "Working" : n ? `Schedule ${n === 1 ? "1 video" : n + " videos"}` : "All scheduled"; if (!channel) $("all").disabled = false;
-  $("vn").textContent = n ? `One a day, ${when(slot(0))} to ${when(slot(n - 1))}, your local time. YouTube posts them by itself, so you don’t need to keep this page open afterwards.` : "Everything in the list is on your channel. New videos will show up here for your OK.";
-  $("list").replaceChildren(...videos.map((v) => {
-    const o = live(v), i = w.indexOf(v), st = v.state || (o ? (o.status.publishAt && Date.parse(o.status.publishAt) > Date.now() ? "Goes out " + when(o.status.publishAt) : { public: "Public on your channel", unlisted: "On your channel, unlisted", private: "On your channel, private" }[o.status.privacyStatus]) : v.off ? "Skipped" : "Planned for " + when(slot(i)));
-    const box = el("article", { className: o ? "in" : v.off ? "skip" : "" }); box.dataset.id = v.id;
-    box.append(v.file ? el("video", { src: v.src, controls: true, preload: "metadata", playsInline: true }) : el("video", { src: `${APP}/watch/clip/${v.id}.mp4`, poster: v.id + ".jpg", controls: true, preload: "none", playsInline: true }));
-    const body = el("div", {}, el("p", { className: "st", textContent: st }), el("h2", { textContent: v.title }), el("p", { className: "hint", textContent: `${v.kind}. ${v.ai ? "Marked as made with AI, because the pictures look real." : "A cartoon, so no AI label is needed."}` }));
+  const w = waiting(), now = picked("now"), n = w.length, both = [now.length && `Post ${now.length} now`, n && `${now.length ? "schedule" : "Schedule"} ${now.length ? n : count(n)}`].filter(Boolean).join(", ");
+  if (!$("all").dataset.sure) $("all").textContent = !channel ? "Connect first" : busy ? "Working" : both || "Nothing picked yet";
+  $("all").disabled = !!channel && (busy || !both);
+  $("vn").textContent = [now.length && `${count(now.length)} will go public straight away.`, n && `${n === 1 ? `One goes out ${when(slot(0))}` : `${n} go out one a day, ${when(slot(0))} to ${when(slot(n - 1))}`}, your local time. YouTube posts them by itself.`].filter(Boolean).join(" ") || "Pick Post now or Schedule on any video below.";
+  const had = document.activeElement?.dataset?.f, list = shown();
+  $("views").replaceChildren(...[["all", "All"], ["Comedy", "Comedies"], ["Lesson", "Lessons"], ["picked", "Picked"], ["up", "On your channel"]].map(([id, t]) => { const b = el("button", { textContent: t, onclick: () => { view = id; paint(); } }); b.dataset.f = "view-" + id; b.setAttribute("aria-pressed", view === id); return b; }));
+  const free = list.filter((v) => !live(v));
+  $("bulk").replaceChildren(el("span", { textContent: count(list.length) }), ...(free.length && !busy ? [["plan", "Schedule all of these"], ["no", "Clear all of these"]].map(([k, t]) => { const b = el("button", { textContent: t, onclick: () => { free.forEach((v) => { v.pick = k; edits(v); }); paint(); } }); b.dataset.f = "bulk-" + k; return b; }) : []));
+  $("list").replaceChildren(...list.map((v) => {
+    const o = live(v), i = w.indexOf(v), st = v.state || (o ? (o.status.publishAt && Date.parse(o.status.publishAt) > Date.now() ? "Goes out " + when(o.status.publishAt) : { public: "Public on your channel", unlisted: "On your channel, unlisted", private: "On your channel, private" }[o.status.privacyStatus]) : v.pick === "now" ? "Will go public straight away" : i >= 0 ? "Planned for " + when(slot(i)) : "Not picked");
+    const box = el("article", { className: o ? "in" : v.pick === "no" ? "" : "pick" }); box.dataset.id = v.id;
+    const body = el("div", {}, el("p", { className: "st", textContent: st }), el("h2", { textContent: v.title }), el("p", { className: "hint", textContent: [v.kind, length(v.sec)].filter(Boolean).join(", ") }));
     if (v.pct != null) body.append(el("progress", { max: 100, value: v.pct }));
     if (o) body.append(el("a", { className: "b", href: "https://studio.youtube.com/video/" + encodeURIComponent(o.id) + "/edit", target: "_blank", rel: "noopener", textContent: "Open in YouTube Studio" }));
-    else if (!busy) { const ed = el("details", { open: !!v.open, ontoggle: (e) => { v.open = e.target.open; } }, el("summary", { textContent: "Change the words" }), el("input", { value: v.title, maxLength: 100, ariaLabel: "Title", onchange: (e) => { v.title = e.target.value.trim() || v.title; edits(v); paint(); } }), el("textarea", { value: v.desc, rows: 8, ariaLabel: "Description", onchange: (e) => { v.desc = e.target.value; edits(v); } })); body.append(ed, el("button", { textContent: v.off ? "Put it back" : "Skip this one", onclick: () => { v.off = !v.off; edits(v); paint(); } })); }
-    box.append(body); return box;
+    else if (!busy) {
+      const row = el("div", { className: "seg", role: "group", ariaLabel: "When to post " + v.title }, ...[["now", "Post now"], ["plan", "Schedule"], ["no", "Not yet"]].map(([k, t]) => { const b = el("button", { textContent: t, onclick: () => { v.pick = k; edits(v); paint(); } }); b.dataset.f = v.id + k; b.setAttribute("aria-pressed", v.pick === k); return b; }));
+      const ed = el("details", { open: !!v.open, ontoggle: (e) => { v.open = e.target.open; } }, el("summary", { textContent: "See or change what YouTube gets" }), el("label", {}, "Title", el("input", { value: v.title, maxLength: 100, onchange: (e) => { v.title = e.target.value.trim() || v.title; edits(v); paint(); } })), el("label", {}, "Description", el("textarea", { value: v.desc, rows: 9, onchange: (e) => { v.desc = e.target.value; edits(v); } })),
+        el("ul", { className: "hint" }, ...["Tags: " + tags(v).join(", "), "Category: " + (v.kind === "Comedy" ? "Comedy" : "Education"), "Language: English", "Made for kids: No", "AI label: " + (v.ai ? "Yes, because the pictures look real" : "No, it’s a cartoon")].map((t) => el("li", { textContent: t }))));
+      body.append(row, ed);
+    }
+    box.append(film(v), body); return box;
   }));
+  if (had) document.querySelector(`[data-f="${CSS.escape(had)}"]`)?.focus({ preventScroll: true });
 }
-function edits(v) { if (v.file) return; let e = {}; try { e = JSON.parse(keep.get("edits") || "{}"); } catch { /* start again */ } e[v.id] = { title: v.title, desc: v.desc, off: !!v.off }; keep.set("edits", JSON.stringify(e)); }
+/** A cover until it is tapped: ninety players at once would be heavy. The same player is kept, so choosing doesn't lose your place. */
+function film(v) {
+  if (v.node) return v.node;
+  const player = (go) => { const p = el("video", { src: v.src ?? `${APP}/watch/clip/${v.id}.mp4`, controls: true, preload: "metadata", playsInline: true }); if (!v.file) p.poster = v.id + ".jpg"; if (go) p.play().catch(() => {}); return p; };
+  if (v.file) return (v.node = player(false));
+  return (v.node = el("button", { className: "cover", ariaLabel: "Play " + v.title, onclick: () => { const p = player(true); v.node.replaceWith(p); v.node = p; } }, el("img", { src: v.id + ".jpg", alt: "", loading: "lazy", width: 360, height: 640 })));
+}
+function edits(v) { if (v.file) return; let e = {}; try { e = JSON.parse(keep.get("edits") || "{}"); } catch { /* start again */ } e[v.id] = { title: v.title, desc: v.desc, pick: v.pick }; keep.set("edits", JSON.stringify(e)); }
 
 /* ---------- upload ---------- */
 const clean = (t) => t.replace(/[<>]/g, "");   // YouTube refuses these two
@@ -128,7 +151,7 @@ function send(method, url, headers, body, onPct) {
 }
 async function upload(v, at) {
   let blob = v.file; if (!blob) { const r = await fetch(`${APP}/watch/clip/${v.id}.mp4`); if (!r.ok) throw new Error("The video file didn’t load. Try again."); blob = await r.blob(); }
-  const meta = JSON.stringify({ snippet: { title: clean(v.title), description: clean(v.desc), categoryId: v.kind === "Comedy" ? "23" : "27", defaultLanguage: "en", defaultAudioLanguage: "en" }, status: { privacyStatus: "private", publishAt: at.toISOString(), selfDeclaredMadeForKids: false, containsSyntheticMedia: !!v.ai } });
+  const meta = JSON.stringify({ snippet: { title: clean(v.title), description: clean(v.desc), tags: tags(v), categoryId: v.kind === "Comedy" ? "23" : "27", defaultLanguage: "en", defaultAudioLanguage: "en" }, status: { ...(at ? { privacyStatus: "private", publishAt: at.toISOString() } : { privacyStatus: "public" }), selfDeclaredMadeForKids: false, containsSyntheticMedia: !!v.ai } });
   const base = "https://www.googleapis.com/upload/youtube/v3/videos?part=snippet,status&uploadType=", type = blob.type || "video/mp4", pct = (p) => { v.pct = p; const b = document.querySelector(`[data-id="${CSS.escape(v.id)}"] progress`); if (b) b.value = p; };
   const start = await send("POST", base + "resumable", { "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": type, "X-Upload-Content-Length": blob.size }, meta), to = start.getResponseHeader("Location");
   if (to && new URL(to).hostname.endsWith(".googleapis.com")) return JSON.parse((await send("PUT", to, { "Content-Type": type }, blob, pct)).responseText);
@@ -137,20 +160,21 @@ async function upload(v, at) {
 }
 $("all").onclick = async () => {
   if (!channel) return show("connect"); if (busy) return;
-  const w = waiting(); if (!w.length) return;
-  if (slot(0) < Date.now() + 15 * 60e3) return say("Pick a first date and time at least 15 minutes from now.");
-  if (!$("all").dataset.sure) { $("all").dataset.sure = "1"; $("all").textContent = `Yes, send to ${channel.name}`; setTimeout(() => { delete $("all").dataset.sure; paint(); }, 8000); return say(`${w.length === 1 ? "This video" : `These ${w.length} videos`} will go public on ${channel.name}, one a day. Tap again to confirm.`); }
+  const now = picked("now"), w = waiting(); if (!now.length && !w.length) return;
+  if (w.length && slot(0) < Date.now() + 15 * 60e3) return say("Pick a first date and time at least 15 minutes from now.");
+  if (!$("all").dataset.sure) { $("all").dataset.sure = "1"; $("all").textContent = `Yes, send to ${channel.name}`; setTimeout(() => { delete $("all").dataset.sure; paint(); }, 8000); return say(`${[now.length && `${count(now.length)} will be public on ${channel.name} in a few minutes.`, w.length && `${count(w.length)} will go out one a day.`].filter(Boolean).join(" ")} Tap again to confirm.`); }
   delete $("all").dataset.sure;
-  const plan = w.map((v, i) => [v, slot(i)]); $("start").dataset.mine = "1"; busy = true; let done = 0, trouble = "";
+  const plan = [...now.map((v) => [v, null]), ...w.map((v, i) => [v, slot(i)])]; $("start").dataset.mine = "1"; busy = true; let sent = 0, set = 0, trouble = "";
   for (const [v, at] of plan) {
     v.state = "Uploading"; v.pct = 0; paint();
-    try { const r = await upload(v, at); remember(v.id, r.id); onYouTube.unshift({ id: r.id, snippet: { title: v.title }, status: { privacyStatus: r.status?.privacyStatus ?? "private", publishAt: r.status?.publishAt ?? at.toISOString() } }); done++; } catch (e) { trouble = e.message; }
+    try { const r = await upload(v, at); remember(v.id, r.id); onYouTube.unshift({ id: r.id, snippet: { title: v.title }, status: { privacyStatus: r.status?.privacyStatus ?? (at ? "private" : "public"), publishAt: r.status?.publishAt ?? at?.toISOString() } }); if (at) set++; else sent++; } catch (e) { trouble = e.message; }
     delete v.state; delete v.pct; if (trouble) break;
   }
-  busy = false; delete $("start").dataset.mine; paint(); say(trouble ? `${done} scheduled, then it stopped. ${trouble}` : `Done. ${done === 1 ? "1 video is" : done + " videos are"} scheduled.`);
+  const done = [sent && `${sent} posted`, set && `${set} scheduled`].filter(Boolean).join(", ") || "Nothing sent";
+  busy = false; delete $("start").dataset.mine; paint(); say(trouble ? `${done}, then it stopped. ${trouble}` : `Done: ${done}.`);
 };
 window.addEventListener("beforeunload", (e) => { if (busy) e.preventDefault(); });
-$("add").onclick = () => { const f = $("file").files[0], t = $("nt").value.trim(); if (!f || !t) return say("Choose a file and give it a title."); videos.push({ id: "own-" + Date.now(), file: f, src: URL.createObjectURL(f), title: t, desc: $("nd").value, ai: $("nai").checked, kind: "Yours" }); $("file").value = $("nt").value = $("nd").value = ""; $("nai").checked = false; paint(); say("Added at the end of the list."); };
+$("add").onclick = () => { const f = $("file").files[0], t = $("nt").value.trim(); if (!f || !t) return say("Choose a file and give it a title."); videos.push({ id: "own-" + Date.now(), file: f, src: URL.createObjectURL(f), title: t, desc: $("nd").value, ai: $("nai").checked, kind: "Yours", pick: "plan" }); $("file").value = $("nt").value = $("nd").value = ""; $("nai").checked = false; paint(); say("Added at the end of the list."); };
 
 /* ---------- results ---------- */
 async function results() {
@@ -174,6 +198,6 @@ async function results() {
 /* ---------- start ---------- */
 function show(t) { for (const s of ["connect", "videos", "results"]) $(s).hidden = s !== t; document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false")); if (t === "results") results(); scrollTo(0, 0); }
 document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => show(b.dataset.tab); });
-fetch("videos.json").then((r) => r.json()).then((v) => { let e = {}; try { e = JSON.parse(keep.get("edits") || "{}"); } catch { /* none */ } videos = v.map((x) => ({ ...x, ...e[x.id] })); paint(); }).catch(() => say("The video list didn’t load. Reload the page."));
+fetch("videos.json").then((r) => r.json()).then((v) => { let e = {}; try { e = JSON.parse(keep.get("edits") || "{}"); } catch { /* none */ } videos = v.map((x, i) => { const m = e[x.id] ?? {}; return { ...x, ...m, pick: m.pick ?? (m.off || i >= FIRST ? "no" : "plan") }; }); paint(); }).catch(() => say("The video list didn’t load. Reload the page."));
 show("connect"); paint();
 if (keep.get("client")) google().catch(() => {});   // ready before the tap, so the browser lets Google's window open
