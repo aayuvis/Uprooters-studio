@@ -118,3 +118,24 @@ test("every video in the list has its film in the app, a cover, and words YouTub
     expect((await request.head(`https://uprootersclub.com/watch/clip/${v.id}.mp4`)).status(), v.id).toBe(200);
   }));
 });
+
+test("an idea becomes talking points, a take, and a post; the camera is off at every way out", async ({ page }) => {
+  await page.addInitScript(() => { const w = window as unknown as { tracks: MediaStreamTrack[]; opened: string }, m = navigator.mediaDevices, real = m.getUserMedia.bind(m); w.tracks = []; m.getUserMedia = async (c) => { const s = await real(c); w.tracks.push(...s.getTracks()); return s; }; window.open = (u) => { w.opened = String(u); return null; }; });
+  const live = () => page.evaluate(() => (window as unknown as { tracks: MediaStreamTrack[] }).tracks.filter((t) => t.readyState === "live").length);
+  const g = await google(page); await connect(page); await page.getByRole("button", { name: "Clear all of these" }).click();
+  await page.getByRole("button", { name: "Record", exact: true }).first().click(); await expect(page.getByRole("button", { name: "Open the camera" })).toBeDisabled();
+  await page.getByLabel("What do you want to talk about?").fill("My boss said circle back & I waited"); await page.getByRole("button", { name: "Get talking points from Claude" }).click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { opened?: string }).opened ?? "")).toContain(encodeURIComponent("circle back & I waited"));
+  await page.locator("#script").fill("**TITLE:** He said “circle back”\nDESCRIPTION: I waited three weeks. Nobody circled.\n\nSCRIPT:\n1. He said, let’s circle back.\n- I waited.\nContinue learning more at uprootersclub.com."); await page.locator("#script").blur();
+  await expect(page.locator("#script")).toHaveValue("He said, let’s circle back.\nI waited.\nContinue learning more at uprootersclub.com."); await expect(page.locator("#rtitle")).toHaveValue("He said “circle back”");
+  await page.getByRole("button", { name: "Open the camera" }).click(); await expect(page.locator("#cue p")).toHaveCount(3); expect(await live()).toBe(2);
+  await page.keyboard.press("Escape"); await expect(page.locator("#booth")).toBeHidden(); expect(await live()).toBe(0);
+  await page.getByRole("button", { name: "Open the camera" }).click(); await page.locator("#rec").click(); await expect(page.locator("#rec")).toHaveText("Stop", { timeout: 8000 }); await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.locator("#rec").click(); await expect(page.locator("#review")).toBeVisible({ timeout: 12_000 }); expect(await live()).toBe(0);
+  const [w, h] = await page.evaluate(async () => { const v = document.getElementById("play") as HTMLVideoElement; if (!v.videoWidth) await new Promise((ok) => v.addEventListener("loadedmetadata", ok)); return [v.videoWidth, v.videoHeight]; }); expect([w, h]).toEqual([1080, 1920]);
+  await page.getByLabel("When should it go out?").selectOption("now"); await page.getByRole("button", { name: "Use this take" }).click();
+  await expect(page.locator("article").first().locator("h2")).toHaveText("He said “circle back”"); await page.getByRole("button", { name: "Post 1 now" }).click(); await page.getByRole("button", { name: /^Yes/ }).click();
+  await expect(page.locator("#say")).toContainText("Done: 1 posted", { timeout: 15_000 });
+  expect(g.sent[0].status).toMatchObject({ privacyStatus: "public", containsSyntheticMedia: false, selfDeclaredMadeForKids: false }); expect(g.sent[0].snippet.description).toContain("uprootersclub.com"); expect(g.bytes[0]).toBeGreaterThan(20_000); expect(g.strangers).toEqual([]);
+});

@@ -128,7 +128,7 @@ function paint() {
     else if (!busy) {
       const row = el("div", { className: "seg", role: "group", ariaLabel: "When to post " + v.title }, ...[["now", "Post now"], ["plan", "Schedule"], ["no", "Not yet"]].map(([k, t]) => { const b = el("button", { textContent: t, onclick: () => { v.pick = k; edits(v); paint(); } }); b.dataset.f = v.id + k; b.setAttribute("aria-pressed", v.pick === k); return b; }));
       const ed = el("details", { open: !!v.open, ontoggle: (e) => { v.open = e.target.open; } }, el("summary", { textContent: "See or change what YouTube gets" }), el("label", {}, "Title", el("input", { value: v.title, maxLength: 100, onchange: (e) => { v.title = e.target.value.trim() || v.title; edits(v); paint(); } })), el("label", {}, "Description", el("textarea", { value: v.desc, rows: 9, onchange: (e) => { v.desc = e.target.value; edits(v); } })),
-        el("ul", { className: "hint" }, ...["Tags: " + tags(v).join(", "), "Category: " + (v.kind === "Comedy" ? "Comedy" : "Education"), "Language: English", "Made for kids: No", "AI label: " + (v.ai ? "Yes, because the pictures look real" : "No, it’s a cartoon")].map((t) => el("li", { textContent: t }))));
+        el("ul", { className: "hint" }, ...["Tags: " + tags(v).join(", "), "Category: " + (v.kind === "Comedy" ? "Comedy" : "Education"), "Language: English", "Made for kids: No", "AI label: " + (v.ai ? "Yes, because the pictures look real" : v.kind === "Comedy" ? "No, it’s a cartoon" : "No")].map((t) => el("li", { textContent: t }))));
       body.append(row, ed);
     }
     box.append(film(v), body); return box;
@@ -152,7 +152,7 @@ function send(method, url, headers, body, onPct) {
 async function upload(v, at) {
   let blob = v.file; if (!blob) { const r = await fetch(`${APP}/watch/clip/${v.id}.mp4`); if (!r.ok) throw new Error("The video file didn’t load. Try again."); blob = await r.blob(); }
   const meta = JSON.stringify({ snippet: { title: clean(v.title), description: clean(v.desc), tags: tags(v), categoryId: v.kind === "Comedy" ? "23" : "27", defaultLanguage: "en", defaultAudioLanguage: "en" }, status: { ...(at ? { privacyStatus: "private", publishAt: at.toISOString() } : { privacyStatus: "public" }), selfDeclaredMadeForKids: false, containsSyntheticMedia: !!v.ai } });
-  const base = "https://www.googleapis.com/upload/youtube/v3/videos?part=snippet,status&uploadType=", type = blob.type || "video/mp4", pct = (p) => { v.pct = p; const b = document.querySelector(`[data-id="${CSS.escape(v.id)}"] progress`); if (b) b.value = p; };
+  const base = "https://www.googleapis.com/upload/youtube/v3/videos?part=snippet,status&uploadType=", type = (blob.type || "video/mp4").split(";")[0], pct = (p) => { v.pct = p; const b = document.querySelector(`[data-id="${CSS.escape(v.id)}"] progress`); if (b) b.value = p; };
   const start = await send("POST", base + "resumable", { "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": type, "X-Upload-Content-Length": blob.size }, meta), to = start.getResponseHeader("Location");
   if (to && new URL(to).hostname.endsWith(".googleapis.com")) return JSON.parse((await send("PUT", to, { "Content-Type": type }, blob, pct)).responseText);
   const cut = "uprooters" + Math.random().toString(36).slice(2);
@@ -196,7 +196,7 @@ async function results() {
 }
 
 /* ---------- start ---------- */
-function show(t) { for (const s of ["connect", "videos", "results"]) $(s).hidden = s !== t; document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false")); if (t === "results") results(); scrollTo(0, 0); }
+function show(t) { for (const s of ["connect", "videos", "record", "results"]) $(s).hidden = s !== t; document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false")); if (t === "results") results(); scrollTo(0, 0); }
 document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => show(b.dataset.tab); });
 fetch("videos.json").then((r) => r.json()).then((v) => { let e = {}; try { e = JSON.parse(keep.get("edits") || "{}"); } catch { /* none */ } videos = v.map((x, i) => { const m = e[x.id] ?? {}; return { ...x, ...m, pick: m.pick ?? (m.off || i >= FIRST ? "no" : "plan") }; }); paint(); }).catch(() => say("The video list didn’t load. Reload the page."));
 show("connect"); paint();
