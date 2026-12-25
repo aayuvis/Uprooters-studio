@@ -93,7 +93,7 @@ test("results name a winner only after two weeks and 100 views", async ({ page }
 
 test("post one now, schedule two, leave the rest: each goes exactly where it was put, with every field filled", async ({ page }) => {
   const g = await google(page); await connect(page);
-  await expect(page.locator("article")).toHaveCount(92);
+  await expect(page.locator("article")).toHaveCount(100);
   await page.getByRole("button", { name: "Clear all of these" }).click(); await expect(page.getByRole("button", { name: "Nothing picked yet" })).toBeDisabled();
   const at = (n: number) => page.locator("article").nth(n);
   await at(20).getByRole("button", { name: "Post now" }).click(); await at(3).getByRole("button", { name: "Schedule" }).click(); await at(30).getByRole("button", { name: "Schedule" }).click();

@@ -120,12 +120,28 @@
   "sec": 34
  },
  {
+  "id": "toon-door",
+  "title": "“My door is always open.” Bob isn’t there.",
+  "desc": "Mei tries the open door on Tuesday. And Wednesday. And Thursday. So she brings the door to Bob.\n\nTry: “Do you have fifteen minutes? Thursday at ten?”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 52
+ },
+ {
   "id": "toon-interesting",
   "title": "Your boss said “Interesting!” That’s not a yes.",
   "desc": "Bob called Lena’s idea “interesting,” so she called her mother with the good news. Then Lena baked the question into a cake.\n\n“Interesting” can mean yes, no, or not now. Ask which one: “Good interesting, or not-for-us interesting?”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
   "kind": "Comedy",
   "sec": 68
+ },
+ {
+  "id": "toon-timezone",
+  "title": "“The call is at ten!” Ten where?",
+  "desc": "Tokyo, Berlin and New York all call Bob at ten. Their own ten. He’s playing golf, then asleep, then in the shower.\n\nPick a city and write it next to the time. And take turns with the early call.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 59
  },
  {
   "id": "bosss-face",
@@ -136,12 +152,28 @@
   "sec": 40
  },
  {
+  "id": "toon-email",
+  "title": "What “Per my last email” really means",
+  "desc": "Brad thinks it’s sweet that she remembers his email. Dana translates. Then Kenji ends sixty-two emails with one question.\n\nThree emails about the same thing? Get up and ask.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 51
+ },
+ {
   "id": "toon-aboutme",
   "title": "“Tell me about yourself.” So he brought slides.",
   "desc": "Arjun started on the day he was born. By slide ninety-four, he’d reached high school.\n\nIn an interview, take one minute: what you do now, what you did before, and what you want next.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
   "kind": "Comedy",
   "sec": 70
+ },
+ {
+  "id": "toon-counter",
+  "title": "Say your number. Then say nothing.",
+  "desc": "Mei has a job offer and the longest five seconds of her year. Then she tries the same trick on Brad.\n\nAsk for more, kindly. Then let it be quiet. They’re only thinking.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 67
  },
  {
   "id": "calling-him-sir",
@@ -152,12 +184,28 @@
   "sec": 31
  },
  {
+  "id": "toon-team",
+  "title": "“Who did this?” “The team.” Big mistake.",
+  "desc": "Arjun builds the robot and says it was the team. So Bob gives the trophy to a man named Team.\n\nSay “we.” Then say your part: “We built it together. I built the brain.”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 54
+ },
+ {
   "id": "toon-circle",
   "title": "“Let’s circle back!” Nine days later, he still was.",
   "desc": "Lena asked for a yes or a no. Brad has been walking in circles ever since.\n\n“Circle back” has no end until you give it a day. Try: “Wednesday at ten? I only need a yes or a no.”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
   "kind": "Comedy",
   "sec": 65
+ },
+ {
+  "id": "toon-eyes",
+  "title": "Leaders do not blink. (Yes, they do.)",
+  "desc": "Brad reads that leaders make eye contact. He stops blinking.\n\nOne thought. Look away. Come back. That’s the whole trick.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 56
  },
  {
   "id": "compliment-he-didnt-trust",
@@ -168,12 +216,28 @@
   "sec": 28
  },
  {
+  "id": "toon-susan",
+  "title": "Everybody signed the card. Who is Susan?",
+  "desc": "A card, a cake, a party. One small problem: nobody has met Susan.\n\nDon’t know the person? Sign anyway. “All the best” always fits.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 53
+ },
+ {
   "id": "toon-monday",
   "title": "Nobody knows why we have this meeting",
   "desc": "Every Monday at ten, they gather. Only Gary knows why, and Gary retired in 2011.\n\nIf nobody remembers what a meeting is for, ask what breaks if you stop. Then skip it twice and see.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
   "ai": false,
   "kind": "Comedy",
   "sec": 64
+ },
+ {
+  "id": "toon-goodbye",
+  "title": "“Well!” How Americans say go home",
+  "desc": "Brad slaps his knees and says, “Well!” Then come the garage, the car and the deer. Then Arjun shows him how his family does goodbye.\n\nWhen you hear “Well!”, stand up, smile and go.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 41
  },
  {
   "id": "correcting-a-senior",
