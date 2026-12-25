@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Uprooters Studio</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com; connect-src 'self' https://uprootersclub.com https://accounts.google.com https://www.googleapis.com https://youtube.googleapis.com https://youtubeanalytics.googleapis.com; img-src 'self' data: https://*.ggpht.com https://*.googleusercontent.com https://i.ytimg.com; media-src 'self' blob: https://uprootersclub.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="studio.css"></head><body>
+<header><div class="w bar"><img src="mark.svg" alt="" width="40" height="40"><b>Uprooters Studio</b><span id="who"></span></div>
+<nav class="w" aria-label="Sections"><button data-tab="connect">Connect</button><button data-tab="videos">Videos</button><button data-tab="results">Results</button></nav></header>
+<main class="w">
+<section id="connect"><h1 id="ch">Connect your channel</h1><div id="on" hidden></div>
+<div id="off"><p>You do this once. After that, it’s one tap.</p><ol id="steps"></ol>
+<label for="cid"><b>Paste your Client ID here</b></label><input id="cid" autocomplete="off" spellcheck="false" placeholder="123456-abc.apps.googleusercontent.com"><p class="hint">It’s a name for this tool, not a password. It’s kept only in this browser. Never paste a “client secret” here.</p><button id="go" class="go">Connect with Google</button></div></section>
+<section id="videos" hidden><h1 id="vh">Your videos</h1><div class="plan"><div><label for="start">First one goes out</label><input type="date" id="start"></div><div><label for="time">Every day at</label><input type="time" id="time" value="09:00"></div><button id="all" class="go">Schedule all</button></div><p id="vn" class="hint"></p><div id="list"></div>
+<details><summary>Add a video of your own</summary><label for="file">Video file</label><input type="file" id="file" accept="video/*"><label for="nt">Title</label><input id="nt" maxlength="100"><label for="nd">Description</label><textarea id="nd" rows="6"></textarea><label class="ck"><input type="checkbox" id="nai"> It shows people or places that look real but were made with AI</label><button id="add">Add to the list</button><p class="hint">It stays in the list until you close this page, so schedule it now.</p></details></section>
+<section id="results" hidden><h1>Results</h1><p id="rn"></p><div id="table"></div><div id="advice"></div></section>
+</main>
+<footer class="w"><p>This tool talks only to Google and YouTube. Nothing is sent to us, and your sign-in ends when you close the page. It uses YouTube API Services: <a href="https://www.youtube.com/t/terms">YouTube’s terms</a>, <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. To remove its access, open <a href="https://myaccount.google.com/permissions">your Google permissions</a>.</p></footer>
+<div id="say" role="status"></div><script src="studio.js"></script></body></html>

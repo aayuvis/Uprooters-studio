@@ -1,0 +1,92 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** Uprooters Studio : the owner's tool that puts videos on the YouTube channel. Google is played by this file. */
+const ID = "123-abc.apps.googleusercontent.com", ALL = "youtube.upload youtube.readonly yt-analytics.readonly".split(" ").map((s) => "https://www.googleapis.com/auth/" + s).join(" ");
+type Sent = { snippet: { title: string; description: string }; status: { privacyStatus: string; publishAt: string; selfDeclaredMadeForKids: boolean; containsSyntheticMedia: boolean } };
+type Item = { id: string; snippet: { title: string; publishedAt?: string }; status: { privacyStatus: string; publishAt?: string }; statistics?: { viewCount: string } };
+
+async function google(page: Page, o: { have?: Item[]; stopAfter?: number; scope?: string; noLocation?: boolean; rows?: unknown[] } = {}) {
+  const sent: Sent[] = [], bytes: number[] = [], strangers: string[] = [], have = o.have ?? [], cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*", "access-control-expose-headers": "Location" };
+  page.on("request", (r) => { if (!/^(http:\/\/localhost|blob:|data:)/.test(r.url()) && !/^https:\/\/(uprootersclub\.com|accounts\.google\.com|[a-z]+\.googleapis\.com)\//.test(r.url())) strangers.push(r.url()); });
+  await page.route("https://accounts.google.com/**", (r) => r.fulfill({ contentType: "text/javascript", body: `window.google={accounts:{oauth2:{initTokenClient:(c)=>({requestAccessToken:()=>setTimeout(()=>c.callback({access_token:"T",scope:${JSON.stringify(o.scope ?? ALL)}}),5)})}}}` }));
+  await page.route("https://*.googleapis.com/**", async (r) => {
+    const q = r.request(), u = new URL(q.url()), json = (body: unknown, status = 200, headers = {}) => r.fulfill({ status, json: body, headers: { ...cors, ...headers } });
+    if (q.method() === "OPTIONS") return r.fulfill({ status: 204, headers: cors });
+    expect(q.headers().authorization).toBe("Bearer T");
+    if (u.pathname.endsWith("/channels")) return json({ items: [{ id: "UC1", snippet: { title: "Uprooters Club" }, contentDetails: { relatedPlaylists: { uploads: "UU1" } } }] });
+    if (u.pathname.endsWith("/playlistItems")) return json({ items: have.map((h) => ({ contentDetails: { videoId: h.id } })) });
+    if (u.pathname.endsWith("/reports")) return json({ rows: o.rows ?? [] });
+    if (u.pathname.includes("/upload/")) {
+      if (q.method() === "PUT") { bytes.push(q.postDataBuffer()?.length ?? 0); return json({ id: "new" + sent.length, status: { privacyStatus: "private", publishAt: sent.at(-1)!.status.publishAt } }); }
+      if (u.searchParams.get("uploadType") === "multipart") return json({ id: "multi" + sent.length, status: { privacyStatus: "private", publishAt: sent.at(-1)!.status.publishAt } });
+      if (sent.length === o.stopAfter) return json({ error: { code: 403, message: "x", errors: [{ reason: "quotaExceeded" }] } }, 403);
+      sent.push(q.postDataJSON()); return json({}, 200, o.noLocation ? {} : { Location: "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=1" });
+    }
+    return json({ items: have });
+  });
+  return { sent, bytes, strangers };
+}
+async function connect(page: Page) {
+  await page.goto("/uprooters-studio/"); await page.getByLabel("Paste your Client ID here").fill(ID);
+  await page.getByRole("button", { name: "Connect with Google" }).click();
+}
+
+test("connects, then schedules every video once, a day apart, private until its day", async ({ page }) => {
+  const errors: string[] = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  const g = await google(page); await connect(page);
+  await expect(page.locator("#who")).toHaveText("Uprooters Club");
+  await page.getByRole("button", { name: "Schedule 14 videos" }).click();
+  expect(g.sent).toHaveLength(0);                                     // the first tap only asks
+  await page.getByRole("button", { name: "Yes, send to Uprooters Club" }).click();
+  await expect(page.locator("#say")).toContainText("14 videos are scheduled", { timeout: 25_000 });
+  expect(g.sent).toHaveLength(14); expect(Math.min(...g.bytes)).toBeGreaterThan(500_000);
+  g.sent.forEach((s, i) => {
+    expect(s.status).toMatchObject({ privacyStatus: "private", selfDeclaredMadeForKids: false });
+    const d = new Date(s.status.publishAt), z = new Date(g.sent[0].status.publishAt); expect(d.getTime()).toBeGreaterThan(Date.now()); expect(d.getHours()).toBe(9);
+    expect(Math.round((d.getTime() - z.getTime()) / 864e5)).toBe(i); expect(s.snippet.description).toContain("uprootersclub.com");
+  });
+  expect(g.sent.filter((s) => s.status.containsSyntheticMedia)).toHaveLength(4);
+  expect(new Set(g.sent.map((s) => s.snippet.title)).size).toBe(14);
+  await expect(page.getByRole("button", { name: "All scheduled" })).toBeDisabled();
+  expect(g.strangers).toEqual([]); expect(errors).toEqual([]);
+  expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).not.toContain('"T"');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("a video already on the channel is never sent again, and new ones queue after the last", async ({ page }) => {
+  const last = new Date(Date.now() + 5 * 864e5), g = await google(page, { have: [{ id: "a", snippet: { title: "“How are you?” is not a question" }, status: { privacyStatus: "private", publishAt: last.toISOString() } }] });
+  await connect(page); await page.getByRole("button", { name: "Schedule 13 videos" }).click(); await page.getByRole("button", { name: /^Yes/ }).click();
+  await expect.poll(() => g.sent.length, { timeout: 20_000 }).toBe(13);
+  expect(g.sent.some((s) => /How are you/.test(s.snippet.title))).toBe(false);
+  expect(Date.parse(g.sent[0].status.publishAt)).toBeGreaterThan(last.getTime());
+});
+
+test("a daily limit stops it cleanly and says what to do; the rest wait", async ({ page }) => {
+  await google(page, { stopAfter: 3 }); await connect(page);
+  await page.getByRole("button", { name: "Schedule 14 videos" }).click(); await page.getByRole("button", { name: /^Yes/ }).click();
+  await expect(page.locator("#say")).toContainText("3 scheduled, then it stopped. YouTube’s daily limit", { timeout: 15_000 });
+  await expect(page.getByRole("button", { name: "Schedule 11 videos" })).toBeEnabled();
+});
+
+test("works when the browser hides the upload address, and an edited title is the one sent", async ({ page }) => {
+  const g = await google(page, { noLocation: true, stopAfter: 1 }); await connect(page);
+  const one = page.locator("article").first(); await one.getByText("Change the words").click(); await one.getByLabel("Title").fill("My <own> title"); await one.getByLabel("Title").blur();
+  await page.getByRole("button", { name: "Schedule 14 videos" }).click(); await page.getByRole("button", { name: /^Yes/ }).click();
+  await expect(page.locator("#say")).toContainText("1 scheduled", { timeout: 15_000 }); expect(g.sent[0].snippet.title).toBe("My own title");
+});
+
+test("refuses a client secret, and says so when a Google box was not ticked", async ({ page }) => {
+  await google(page, { scope: "https://www.googleapis.com/auth/youtube.readonly" }); await page.goto("/uprooters-studio/");
+  await page.getByLabel("Paste your Client ID here").fill("GOCSPX-abcdef"); await page.getByRole("button", { name: "Connect with Google" }).click();
+  await expect(page.locator("#say")).toContainText("client secret"); await expect(page.getByLabel("Paste your Client ID here")).toHaveValue("");
+  await page.getByLabel("Paste your Client ID here").fill(ID); await page.getByRole("button", { name: "Connect with Google" }).click();
+  await expect(page.locator("#say")).toContainText("tick every box"); await expect(page.locator("#who")).toHaveText("Not connected");
+});
+
+test("results name a winner only after two weeks and 100 views", async ({ page }) => {
+  const at = (d: number) => new Date(Date.now() - d * 864e5).toISOString(), v = (id: string, title: string, views: string, d: number): Item => ({ id, snippet: { title, publishedAt: at(d) }, status: { privacyStatus: "public" }, statistics: { viewCount: views } });
+  await google(page, { have: [v("a", "Big but skipped", "900", 20), v("b", "Loved", "150", 15), v("c", "Tiny", "9", 14)], rows: [["a", 900, 41, 1], ["b", 150, 88, 6], ["c", 9, 99, 0]] });
+  await connect(page); await expect(page.locator("#who")).toHaveText("Uprooters Club"); await page.getByRole("button", { name: "Results" }).click();
+  await expect(page.locator("#advice")).toContainText("“Loved”"); await expect(page.locator("#rn")).toContainText("3 public videos, 1,059 views, 7 new subscribers");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
