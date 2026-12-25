@@ -27,7 +27,7 @@ async function google(page: Page, o: { have?: Item[]; stopAfter?: number; scope?
   return { sent, bytes, strangers };
 }
 async function connect(page: Page) {
-  await page.goto("/uprooters-studio/"); await page.getByLabel("Paste your Client ID here").fill(ID);
+  await page.goto("/Uprooters-studio/"); await page.getByLabel("Paste your Client ID here").fill(ID);
   await page.getByRole("button", { name: "Connect with Google" }).click();
 }
 
@@ -76,7 +76,7 @@ test("works when the browser hides the upload address, and an edited title is th
 });
 
 test("refuses a client secret, and says so when a Google box was not ticked", async ({ page }) => {
-  await google(page, { scope: "https://www.googleapis.com/auth/youtube.readonly" }); await page.goto("/uprooters-studio/");
+  await google(page, { scope: "https://www.googleapis.com/auth/youtube.readonly" }); await page.goto("/Uprooters-studio/");
   await page.getByLabel("Paste your Client ID here").fill("GOCSPX-abcdef"); await page.getByRole("button", { name: "Connect with Google" }).click();
   await expect(page.locator("#say")).toContainText("client secret"); await expect(page.getByLabel("Paste your Client ID here")).toHaveValue("");
   await page.getByLabel("Paste your Client ID here").fill(ID); await page.getByRole("button", { name: "Connect with Google" }).click();

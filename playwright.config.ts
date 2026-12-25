@@ -6,5 +6,5 @@ export default defineConfig({
     { name: "phone", use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
     { name: "desktop", use: { viewport: { width: 1280, height: 800 } } },
   ],
-  webServer: { command: "node tests/serve.mjs", url: "http://localhost:3188/uprooters-studio/", reuseExistingServer: false },
+  webServer: { command: "node tests/serve.mjs", url: "http://localhost:3188/Uprooters-studio/", reuseExistingServer: false },
 });
