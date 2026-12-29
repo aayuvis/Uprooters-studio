@@ -39,6 +39,15 @@ test("the website's numbers: switched on once with a code, then who visits and w
   expect(errors).toEqual([]);
 });
 
+test("a link opens on the steps to connect Supabase, and the page never runs with an older script", async ({ page }) => {
+  await server(page, () => ({ status: 401, json: {} }));
+  await page.goto("/Uprooters-studio/?v=2#analytics");
+  await expect(page.getByRole("heading", { name: "Connect Supabase" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open Supabase" })).toBeVisible();
+  const v = await page.evaluate(() => [...document.querySelectorAll("script[src], link[rel=stylesheet]")].map((x) => x.getAttribute("src") ?? x.getAttribute("href")!));
+  expect(v).toHaveLength(4); expect(new Set(v.map((x) => x.split("?v=")[1])).size).toBe(1); expect(v[0]).toContain("?v=");
+});
+
 test("the website's numbers: nothing yet, a first look, and a server that is down", async ({ page }) => {
   let a: { status?: number; json: unknown } = { json: { ...full(30), since: null, totals: [] } };
   await server(page, () => a);

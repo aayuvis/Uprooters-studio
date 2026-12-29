@@ -200,4 +200,6 @@ function show(t) { for (const s of ["connect", "videos", "record", "results", "u
 document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => show(b.dataset.tab); });
 fetch("videos.json").then((r) => r.json()).then((v) => { let e = {}; try { e = JSON.parse(keep.get("edits") || "{}"); } catch { /* none */ } videos = v.map((x, i) => { const m = e[x.id] ?? {}; return { ...x, ...m, pick: m.pick ?? (m.off || i >= FIRST ? "no" : "plan") }; }); paint(); }).catch(() => say("The video list didn’t load. Reload the page."));
 show("connect"); paint();
+/* …/#analytics opens on that tab. It waits for site.js, which loads after this file. */
+addEventListener("DOMContentLoaded", () => { const t = { "#analytics": "results", "#usage": "usage" }[location.hash]; if (t) show(t); });
 if (keep.get("client")) google().catch(() => {});   // ready before the tap, so the browser lets Google's window open
