@@ -8,7 +8,7 @@ type Item = { id: string; snippet: { title: string; publishedAt?: string }; stat
 async function google(page: Page, o: { have?: Item[]; stopAfter?: number; scope?: string; noLocation?: boolean; rows?: unknown[] } = {}) {
   const sent: Sent[] = [], bytes: number[] = [], strangers: string[] = [], have = o.have ?? [], cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*", "access-control-expose-headers": "Location" };
   page.on("request", (r) => { if (!/^(http:\/\/localhost|blob:|data:)/.test(r.url()) && !/^https:\/\/(uprootersclub\.com|accounts\.google\.com|[a-z]+\.googleapis\.com)\//.test(r.url())) strangers.push(r.url()); });
-  await page.route("https://accounts.google.com/**", (r) => r.fulfill({ contentType: "text/javascript", body: `window.google={accounts:{oauth2:{initTokenClient:(c)=>({requestAccessToken:()=>setTimeout(()=>c.callback({access_token:"T",scope:${JSON.stringify(o.scope ?? ALL)}}),5)})}}}` }));
+  await page.route("https://accounts.google.com/**", (r) => r.fulfill({ contentType: "text/javascript", body: `window.google={accounts:{oauth2:{initTokenClient:(c)=>({requestAccessToken:()=>setTimeout(()=>(window.asked=(window.asked||0)+1,c.callback)({access_token:"T",expires_in:3599,scope:${JSON.stringify(o.scope ?? ALL)}}),5)})}}}` }));
   await page.route("https://*.googleapis.com/**", async (r) => {
     const q = r.request(), u = new URL(q.url()), json = (body: unknown, status = 200, headers = {}) => r.fulfill({ status, json: body, headers: { ...cors, ...headers } });
     if (q.method() === "OPTIONS") return r.fulfill({ status: 204, headers: cors });
@@ -27,7 +27,7 @@ async function google(page: Page, o: { have?: Item[]; stopAfter?: number; scope?
   return { sent, bytes, strangers };
 }
 async function connect(page: Page) {
-  await page.goto("/Uprooters-studio/"); await page.getByLabel("Paste your Client ID here").fill(ID);
+  await page.goto("/Uprooters-studio/"); // the Client ID is built in: one tap
   await page.getByRole("button", { name: "Connect with Google" }).click();
 }
 
@@ -77,9 +77,10 @@ test("works when the browser hides the upload address, and an edited title is th
 
 test("refuses a client secret, and says so when a Google box was not ticked", async ({ page }) => {
   await google(page, { scope: "https://www.googleapis.com/auth/youtube.readonly" }); await page.goto("/Uprooters-studio/");
-  await page.getByLabel("Paste your Client ID here").fill("GOCSPX-abcdef"); await page.getByRole("button", { name: "Connect with Google" }).click();
-  await expect(page.locator("#say")).toContainText("client secret"); await expect(page.getByLabel("Paste your Client ID here")).toHaveValue("");
-  await page.getByLabel("Paste your Client ID here").fill(ID); await page.getByRole("button", { name: "Connect with Google" }).click();
+  await page.getByText("If Google shows an error").click(); await expect(page.getByLabel("Client ID")).toHaveValue(/^842453862733-.+\.apps\.googleusercontent\.com$/);
+  await page.getByLabel("Client ID").fill("GOCSPX-abcdef"); await page.getByRole("button", { name: "Connect with Google" }).click();
+  await expect(page.locator("#say")).toContainText("client secret"); await expect(page.getByLabel("Client ID")).toHaveValue("");
+  await page.getByLabel("Client ID").fill(ID); await page.getByRole("button", { name: "Connect with Google" }).click();
   await expect(page.locator("#say")).toContainText("tick every box"); await expect(page.locator("#who")).toHaveText("Not connected");
 });
 
@@ -99,7 +100,7 @@ test("post one now, schedule two, leave the rest: each goes exactly where it was
   await at(20).getByRole("button", { name: "Post now" }).click(); await at(3).getByRole("button", { name: "Schedule" }).click(); await at(30).getByRole("button", { name: "Schedule" }).click();
   await expect(at(30).locator(".st")).toContainText("Planned for"); await expect(at(0).locator(".st")).toHaveText("Not picked");
   const titles = await Promise.all([20, 3, 30].map((n) => at(n).locator("h2").innerText()));
-  await page.reload(); await page.getByRole("button", { name: "Connect with Google" }).click();            // the choices are kept
+  await page.reload(); await expect(page.locator("#who")).toHaveText("Uprooters Club");            // the choices are kept
   await page.getByRole("button", { name: "Post 1 now, schedule 2" }).click(); await expect(page.locator("#say")).toContainText("1 video will be public"); expect(g.sent).toHaveLength(0);
   await page.getByRole("button", { name: /^Yes/ }).click(); await expect(page.locator("#say")).toContainText("Done: 1 posted, 2 scheduled", { timeout: 15_000 });
   expect(g.sent.map((s) => s.snippet.title)).toEqual(titles);
@@ -138,4 +139,15 @@ test("an idea becomes talking points, a take, and a post; the camera is off at e
   await expect(page.locator("article").first().locator("h2")).toHaveText("He said “circle back”"); await page.getByRole("button", { name: "Post 1 now" }).click(); await page.getByRole("button", { name: /^Yes/ }).click();
   await expect(page.locator("#say")).toContainText("Done: 1 posted", { timeout: 15_000 });
   expect(g.sent[0].status).toMatchObject({ privacyStatus: "public", containsSyntheticMedia: false, selfDeclaredMadeForKids: false }); expect(g.sent[0].snippet.description).toContain("uprootersclub.com"); expect(g.bytes[0]).toBeGreaterThan(20_000); expect(g.strangers).toEqual([]);
+});
+
+test("after the first time it connects by itself: a reload stays signed in, and a new tab connects on the first tap", async ({ page, context }) => {
+  await google(page); await page.goto("/Uprooters-studio/");
+  await page.getByRole("button", { name: "Videos", exact: true }).click(); await expect(page.locator("#who")).toHaveText("Not connected"); // never before they have said yes once
+  await page.getByRole("button", { name: "Connect", exact: true }).click(); await page.getByRole("button", { name: "Connect with Google" }).click(); await expect(page.locator("#who")).toHaveText("Uprooters Club");
+  await page.reload(); await expect(page.locator("#who")).toHaveText("Uprooters Club"); expect(await page.evaluate(() => (window as unknown as { asked?: number }).asked)).toBeUndefined();
+  expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).not.toContain('"token"');
+  const next = await context.newPage(); await google(next); await next.goto("/Uprooters-studio/"); await expect(next.locator("#who")).toHaveText("Not connected"); await next.waitForFunction(() => "google" in window);
+  await next.getByRole("button", { name: "Analytics", exact: true }).click(); await expect(next.locator("#who")).toHaveText("Uprooters Club");
+  await expect(next.getByRole("heading", { name: "Analytics", exact: true })).toBeVisible();
 });

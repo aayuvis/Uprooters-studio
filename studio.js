@@ -1,7 +1,8 @@
-/* Uprooters Studio: puts videos on your own YouTube channel, one a day. No server: the page talks to Google with your sign-in, which lives in memory only. */
+/* Uprooters Studio: puts videos on your own YouTube channel, one a day. No server: the page talks to Google with your sign-in, which stays in this tab only and lasts an hour at most. */
 "use strict";
 const SCOPES = ["youtube.upload", "youtube.readonly", "yt-analytics.readonly"].map((s) => "https://www.googleapis.com/auth/" + s);
 const APP = "https://uprootersclub.com";   // the videos live in the app; only one copy to keep
+const CLIENT = "842453862733-g2hjmc7ginglqao1efooedd0a22fr4tt.apps.googleusercontent.com";   // the name Google knows this tool by; public, not a password
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const keep = { get: (k) => { try { return localStorage.getItem("studio-" + k) ?? ""; } catch { return ""; } }, set: (k, v) => { try { localStorage.setItem("studio-" + k, v); } catch { /* private window: it lasts until the page closes */ } } };
@@ -25,7 +26,7 @@ const WORDS = {
 function problem(status, text) {
   let e = {}; try { e = JSON.parse(text).error ?? {}; } catch { /* not JSON */ }
   const reason = e.errors?.[0]?.reason, detail = e.details?.find((d) => d.reason)?.reason;
-  if (status === 401) signOut();
+  if (status === 401) { signOut(); auto = keep.get("joined") === "1"; }   // the hour is up: the next tap on a tab signs in again
   const err = new Error(WORDS[detail] ?? WORDS[reason] ?? (status === 401 ? WORDS.authError : status ? `YouTube said: ${e.message ?? "error " + status}` : "The connection dropped. Check your internet and try again."));
   return err;
 }
@@ -48,13 +49,16 @@ STEPS.forEach(([t, how, ...links], i) => {
   if (i === 3) li.append(el("p", { className: "copy" }, el("code", { textContent: location.origin }), el("button", { textContent: "Copy", onclick: () => navigator.clipboard.writeText(location.origin).then(() => say("Copied"), () => say("Select the address and copy it.")) })));
   li.append(row); $("steps").append(li);
 });
-$("cid").value = keep.get("client");
+const isId = (s) => /^[\w-]+\.apps\.googleusercontent\.com$/.test(s);
+$("cid").value = isId(keep.get("client")) ? keep.get("client") : CLIENT;
 const google = () => window.google?.accounts?.oauth2 ? Promise.resolve() : new Promise((ok, no) => document.head.append(el("script", { src: "https://accounts.google.com/gsi/client", onload: ok, onerror: () => no(new Error("Google’s sign-in didn’t load. Check your internet or your ad blocker.")) })));
 let asking = null;
-async function connect(change) {
+/* The sign-in survives a reload, in this tab only. The address is shared with his other apps, so it never goes in localStorage. */
+const pass = { get: () => { try { const p = JSON.parse(sessionStorage.getItem("studio-pass")); return p?.until > Date.now() ? p.token : ""; } catch { return ""; } }, set: (t, secs) => { try { if (t) sessionStorage.setItem("studio-pass", JSON.stringify({ token: t, until: Date.now() + (secs - 60) * 1000 })); else sessionStorage.removeItem("studio-pass"); } catch { /* private window */ } } };
+async function connect(change, tab = "videos") {
   const id = $("cid").value.trim();
-  if (/^GOCSPX/i.test(id)) { $("cid").value = ""; return say("That’s the client secret. Don’t share it. Copy the Client ID instead."); }
-  if (!/^[\w-]+\.apps\.googleusercontent\.com$/.test(id)) { show("connect"); return say("A Client ID ends in .apps.googleusercontent.com. Check that you copied all of it."); }
+  if (/^GOCSPX/i.test(id)) { $("cid").value = ""; keep.set("client", ""); return say("That’s the client secret. Don’t share it. Copy the Client ID instead."); }
+  if (!isId(id)) { show("connect"); $("setup").open = true; return say("A Client ID ends in .apps.googleusercontent.com. Check that you copied all of it."); }
   keep.set("client", id);
   if (!window.google?.accounts?.oauth2) { say("Opening Google"); try { await google(); } catch (e) { return say(e.message); } }
   asking = window.google.accounts.oauth2.initTokenClient({
@@ -64,15 +68,16 @@ async function connect(change) {
       if (r.error) return say(r.error === "access_denied" ? "Google said no. Check that your email is under Test users (step 3)." : "Google said: " + r.error);
       if (!SCOPES.every((s) => (r.scope ?? "").includes(s))) return say(WORDS.insufficientPermissions);
       token = r.access_token;
-      try { await load(); show("videos"); } catch (e) { signOut(); say(e.message); }
+      pass.set(token, Number(r.expires_in) || 0);
+      try { await load(); keep.set("joined", "1"); show(tab); } catch (e) { signOut(); say(e.message); }
     },
   });
   asking.requestAccessToken({ prompt: change ? "select_account" : "" });
 }
 $("go").onclick = () => connect(false);
 $("cid").addEventListener("input", () => { if ($("cid").value.trim().endsWith(".com")) google().catch(() => {}); });
-$("cid").addEventListener("change", () => keep.set("client", $("cid").value.trim()));
-function signOut() { token = ""; channel = null; onYouTube = []; paint(); }
+$("cid").addEventListener("change", () => keep.set("client", isId($("cid").value.trim()) ? $("cid").value.trim() : ""));
+function signOut() { token = ""; pass.set(""); channel = null; onYouTube = []; paint(); }
 
 async function load() {
   const c = (await yt("channels", { part: "snippet,contentDetails", mine: "true" })).items?.[0];
@@ -197,9 +202,16 @@ async function results() {
 
 /* ---------- start ---------- */
 function show(t) { for (const s of ["connect", "videos", "record", "results", "usage"]) $(s).hidden = s !== t; document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false")); if (t === "results") results(); if (t === "results" || t === "usage") site(); scrollTo(0, 0); }
-document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => show(b.dataset.tab); });
+document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => {
+  show(b.dataset.tab);
+  // Browsers open Google's window only on a tap. So once they have connected here, the first tap on a tab that needs the channel is that tap.
+  if (!auto || channel || token || !["videos", "results"].includes(b.dataset.tab) || !window.google?.accounts?.oauth2) return;
+  auto = false; connect(false, b.dataset.tab);
+}; });
 fetch("videos.json").then((r) => r.json()).then((v) => { let e = {}; try { e = JSON.parse(keep.get("edits") || "{}"); } catch { /* none */ } videos = v.map((x, i) => { const m = e[x.id] ?? {}; return { ...x, ...m, pick: m.pick ?? (m.off || i >= FIRST ? "no" : "plan") }; }); paint(); }).catch(() => say("The video list didn’t load. Reload the page."));
+let auto = keep.get("joined") === "1";
 show("connect"); paint();
+if (pass.get()) { token = pass.get(); load().then(() => { if (!$("connect").hidden) show("videos"); }, () => signOut()); }
 /* …/#analytics opens on that tab. It waits for site.js, which loads after this file. */
 addEventListener("DOMContentLoaded", () => { const t = { "#analytics": "results", "#usage": "usage" }[location.hash]; if (t) show(t); });
-if (keep.get("client")) google().catch(() => {});   // ready before the tap, so the browser lets Google's window open
+google().catch(() => {});   // ready before the tap, so the browser lets Google's window open

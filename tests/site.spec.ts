@@ -45,7 +45,7 @@ test("a link opens on the steps to connect Supabase, and the page never runs wit
   await page.goto("/Uprooters-studio/?v=2#analytics");
   await expect(page.getByRole("heading", { name: "Connect Supabase" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Open Supabase" })).toBeVisible();
-  const v = await page.evaluate(() => [...document.querySelectorAll("script[src], link[rel=stylesheet]")].map((x) => x.getAttribute("src") ?? x.getAttribute("href")!));
+  const v = await page.evaluate(() => [...document.querySelectorAll("script[src], link[rel=stylesheet]")].map((x) => x.getAttribute("src") ?? x.getAttribute("href")!).filter((x) => !x.startsWith("https:"))); // ours, not Google’s
   expect(v).toHaveLength(4); expect(new Set(v.map((x) => x.split("?v=")[1])).size).toBe(1); expect(v[0]).toContain("?v=");
 });
 
