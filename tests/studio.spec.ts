@@ -7,7 +7,7 @@ type Item = { id: string; snippet: { title: string; publishedAt?: string }; stat
 
 async function google(page: Page, o: { have?: Item[]; stopAfter?: number; scope?: string; noLocation?: boolean; rows?: unknown[] } = {}) {
   const sent: Sent[] = [], bytes: number[] = [], strangers: string[] = [], have = o.have ?? [], cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*", "access-control-expose-headers": "Location" };
-  page.on("request", (r) => { if (!/^(http:\/\/localhost|blob:|data:)/.test(r.url()) && !/^https:\/\/(uprootersclub\.com|accounts\.google\.com|[a-z]+\.googleapis\.com)\//.test(r.url())) strangers.push(r.url()); });
+  page.on("request", (r) => { if (!/^(http:\/\/localhost|blob:|data:)/.test(r.url()) && !/^https:\/\/(uprootersclub\.com|uprooters-members\.bizzing\.workers\.dev\/media|accounts\.google\.com|[a-z]+\.googleapis\.com)\//.test(r.url())) strangers.push(r.url()); });
   await page.route("https://accounts.google.com/**", (r) => r.fulfill({ contentType: "text/javascript", body: `window.google={accounts:{oauth2:{initTokenClient:(c)=>({requestAccessToken:()=>setTimeout(()=>(window.asked=(window.asked||0)+1,c.callback)({access_token:"T",expires_in:3599,scope:${JSON.stringify(o.scope ?? ALL)}}),5)})}}}` }));
   await page.route("https://*.googleapis.com/**", async (r) => {
     const q = r.request(), u = new URL(q.url()), json = (body: unknown, status = 200, headers = {}) => r.fulfill({ status, json: body, headers: { ...cors, ...headers } });
@@ -116,7 +116,7 @@ test("every video in the list has its film in the app, a cover, and words YouTub
   await Promise.all(list.map(async (v) => {
     expect(v.title.length, v.id).toBeLessThanOrEqual(100); expect(v.title + v.desc, v.id).not.toMatch(/[<>]/); expect(v.desc, v.id).toContain("uprootersclub.com"); expect(v.ai, v.id).toBe(v.kind === "Lesson");
     expect((await request.get(`/Uprooters-studio/${v.id}.jpg`)).status(), v.id).toBe(200);
-    expect((await request.head(`https://uprootersclub.com/watch/clip/${v.id}.mp4`)).status(), v.id).toBe(200);
+    expect((await request.head(`https://uprooters-members.bizzing.workers.dev/media/watch/clip/${v.id}.mp4`)).status(), v.id).toBe(200);
   }));
 });
 

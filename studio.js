@@ -1,7 +1,8 @@
 /* Uprooters Studio: puts videos on your own YouTube channel, one a day. No server: the page talks to Google with your sign-in, which stays in this tab only and lasts an hour at most. */
 "use strict";
 const SCOPES = ["youtube.upload", "youtube.readonly", "yt-analytics.readonly"].map((s) => "https://www.googleapis.com/auth/" + s);
-const APP = "https://uprootersclub.com";   // the videos live in the app; only one copy to keep
+const APP = "https://uprootersclub.com";
+const MEDIA = "https://uprooters-members.bizzing.workers.dev/media/watch/clip/";   // where the video files are handed out (Cloudflare R2)
 const CLIENT = "842453862733-g2hjmc7ginglqao1efooedd0a22fr4tt.apps.googleusercontent.com";   // the name Google knows this tool by; public, not a password
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -143,7 +144,7 @@ function paint() {
 /** A cover until it is tapped: ninety players at once would be heavy. The same player is kept, so choosing doesn't lose your place. */
 function film(v) {
   if (v.node) return v.node;
-  const player = (go) => { const p = el("video", { src: v.src ?? `${APP}/watch/clip/${v.id}.mp4`, controls: true, preload: "metadata", playsInline: true }); if (!v.file) p.poster = v.id + ".jpg"; if (go) p.play().catch(() => {}); return p; };
+  const player = (go) => { const p = el("video", { src: v.src ?? `${MEDIA}${v.id}.mp4`, controls: true, preload: "metadata", playsInline: true }); if (!v.file) p.poster = v.id + ".jpg"; if (go) p.play().catch(() => {}); return p; };
   if (v.file) return (v.node = player(false));
   return (v.node = el("button", { className: "cover", ariaLabel: "Play " + v.title, onclick: () => { const p = player(true); v.node.replaceWith(p); v.node = p; } }, el("img", { src: v.id + ".jpg", alt: "", loading: "lazy", width: 360, height: 640 })));
 }
@@ -155,7 +156,7 @@ function send(method, url, headers, body, onPct) {
   return new Promise((ok, no) => { const x = new XMLHttpRequest(); x.open(method, url); x.setRequestHeader("Authorization", "Bearer " + token); for (const k in headers) x.setRequestHeader(k, headers[k]); if (onPct) x.upload.onprogress = (e) => e.lengthComputable && onPct(e.loaded / e.total * 100); x.onload = () => (x.status < 300 ? ok(x) : no(problem(x.status, x.responseText))); x.onerror = () => no(problem(0, "")); x.send(body); });
 }
 async function upload(v, at) {
-  let blob = v.file; if (!blob) { const r = await fetch(`${APP}/watch/clip/${v.id}.mp4`); if (!r.ok) throw new Error("The video file didn’t load. Try again."); blob = await r.blob(); }
+  let blob = v.file; if (!blob) { const r = await fetch(`${MEDIA}${v.id}.mp4`); if (!r.ok) throw new Error("The video file didn’t load. Try again."); blob = await r.blob(); }
   const meta = JSON.stringify({ snippet: { title: clean(v.title), description: clean(v.desc), tags: tags(v), categoryId: v.kind === "Comedy" ? "23" : "27", defaultLanguage: "en", defaultAudioLanguage: "en" }, status: { ...(at ? { privacyStatus: "private", publishAt: at.toISOString() } : { privacyStatus: "public" }), selfDeclaredMadeForKids: false, containsSyntheticMedia: !!v.ai } });
   const base = "https://www.googleapis.com/upload/youtube/v3/videos?part=snippet,status&uploadType=", type = (blob.type || "video/mp4").split(";")[0], pct = (p) => { v.pct = p; const b = document.querySelector(`[data-id="${CSS.escape(v.id)}"] progress`); if (b) b.value = p; };
   const start = await send("POST", base + "resumable", { "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": type, "X-Upload-Content-Length": blob.size }, meta), to = start.getResponseHeader("Location");
