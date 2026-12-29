@@ -56,3 +56,4 @@ h3{font:700 20px/1.1 Barlow,sans-serif;margin:0 0 6px}h2.next{margin-top:40px;pa
 @media(max-width:700px){.cols{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}}
 #results,#usage{padding-bottom:40px}
 #used a{color:inherit;font-weight:600}
+.insta .hint{flex-basis:100%}.insta button{margin:0}

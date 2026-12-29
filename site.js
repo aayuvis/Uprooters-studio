@@ -56,6 +56,13 @@ function sinceYesterday() {
   const rows = [["Visitors", "visit", "day"], ["New visitors", "visit", "new"], ["Things opened", "open"], ["Things finished", "done"]].map(([t, k, m]) => { const a = n(2, k, m), b = n(3, k, m); return [t, num(a), num(b), a === b ? "Same" : (a > b ? "+" : "−") + num(Math.abs(a - b))]; });
   return el("section", { id: "today" }, el("h3", { textContent: "Today against yesterday" }), table(["", "Today", "Yesterday", "Change"], rows), el("p", { className: "hint", textContent: `Today isn’t over: it runs to midnight in California.${report.since === report.today ? " Counting began today, so yesterday is empty." : ""}` }));
 }
+/** From looking to joining: the invitation (it opens after 20 seconds, once a week) and the page with the plans. */
+function joining() {
+  const n = (kind, name) => report.totals.find((t) => t[0] === kind && t[1] === name)?.[2] ?? 0, shown = n("open", "invite"), start = n("done", "invite"), join = n("page", "join");
+  if (!shown && !join) return "";
+  return el("section", { id: "joining" }, el("h3", { textContent: "From looking to joining" }), table(["", "Times"], [["Saw the pop-up", num(shown)], ["Pressed “Start 7 days free” on it", num(start)], ["Opened the page with the plans", num(join)]]),
+    el("p", { className: "hint", textContent: `${shown >= 20 ? `${Math.round((start / shown) * 100)}% of pop-ups led to a press. ` : "Too few pop-ups for a percentage yet. "}People also reach the plans from a locked lesson or a link. Who joined and paid is in Stripe.` }));
+}
 /** Bars with a number: longest first. */
 function bars(title, list, word, note) {
   if (!list.length) return "";
@@ -83,17 +90,17 @@ function draw() {
   if (!r.since) { s.replaceChildren(nothing()); u.replaceChildren(nothing()); return; }
   /* who visits */
   const day = r.days.at(-1)[1], fresh = r.days.reduce((n, d) => n + d[2], 0), tile = (n, t) => el("div", {}, el("b", { textContent: num(n) }), el("span", { textContent: t })), began = r.since > r.from;
-  s.replaceChildren(spans(), el("div", { className: "tiles" }, tile(day, "visitors today"), tile(r.week, "this week"), tile(r.month, "this month"), tile(fresh, `new in ${span} days`)), sinceYesterday(), el("h3", { textContent: "Each day" }), chart(r.days),
+  s.replaceChildren(spans(), el("div", { className: "tiles" }, tile(day, "visitors today"), tile(r.week, "this week"), tile(r.month, "this month"), tile(fresh, `new in ${span} days`)), sinceYesterday(), joining(), el("h3", { textContent: "Each day" }), chart(r.days),
     el("p", { className: "hint", textContent: `A visitor is one phone, tablet or computer. Weeks start on Monday; days turn at midnight in California.${began ? ` Counting began ${dayOf(r.since)}.` : ""}` }),
     el("div", { className: "cols" }, bars("Where they come from", of("from"), (x) => FROM[x] ?? x), bars("Country", of("land"), land), bars("Device", of("on"), (x) => ON[x] ?? x)),
     el("details", {}, el("summary", { textContent: "Every day as a table" }), table(["Day", "Visitors", "New"], [...r.days].reverse().filter((d) => d[0] >= r.since).map((d) => [dayOf(d[0]), num(d[1]), num(d[2])]))));
   /* what they use */
-  const things = new Map(); for (const [k, n, c] of r.totals) if ((k === "open" || k === "done") && c > 0) { const t = things.get(n) ?? { ref: n, open: 0, done: 0 }; t[k] = c; things.set(n, t); }
+  const things = new Map(); for (const [k, n, c] of r.totals) if ((k === "open" || k === "done") && n !== "invite" && c > 0) { const t = things.get(n) ?? { ref: n, open: 0, done: 0 }; t[k] = c; things.set(n, t); }
   const list = [...things.values()].sort((a, b) => b.open - a.open || b.done - a.done), lesson = (x) => /^([A-Z]?\d|AD)/.test(x.ref), video = (x) => x.ref.startsWith("v:"), visitors = r.days.reduce((n, d) => n + d[1], 0);
-  const both = (title, l) => { if (!l.length) return ""; const rows = l.map((x) => [called(x.ref), x.open ? num(x.open) : "–", x.done ? num(x.done) : "–"]), h = ["", "Opened", "Finished"]; return el("section", {}, el("h3", { textContent: title }), table(h, rows.slice(0, 10)), rows.length > 10 ? el("details", {}, el("summary", { textContent: `${rows.length - 10} more` }), table(h, rows.slice(10))) : ""); };
+  const both = (title, l) => { if (!l.length) return ""; const rows = l.map((x) => [called(x.ref), x.open ? num(x.open) : "–", x.done ? num(x.done) : "–", x.done && x.open >= 5 && x.done <= x.open ? Math.round((x.done / x.open) * 100) + "%" : "–"]), h = ["", "Opened", "Finished", "Share"]; return el("section", {}, el("h3", { textContent: title }), table(h, rows.slice(0, 10)), rows.length > 10 ? el("details", {}, el("summary", { textContent: `${rows.length - 10} more` }), table(h, rows.slice(10))) : ""); };
   const top = pages.filter((p) => !["today", "start"].includes(p[1]))[0], best = [...list].filter((x) => lesson(x) || video(x)).sort((a, b) => b.done - a.done)[0], say1 = [top && `After Today, they open ${PAGE[top[1]] ?? top[1]} most (${num(top[2])} times).`, best?.done && `The most finished: “${called(best.ref)}” (${num(best.done)}).`].filter(Boolean).join(" ");
   u.replaceChildren(spans(), visitors < 30 ? el("p", { textContent: `Only ${num(visitors)} ${visitors === 1 ? "visit" : "visits"} so far, so read this as a first look, not a verdict.` }) : "", say1 ? el("p", { className: "lead", textContent: say1 }) : "",
     bars("Parts of the app", pages, (x) => PAGE[x] ?? x, "Times each part was opened."), both("Lessons", list.filter(lesson)), both("Videos", list.filter(video)), both("Everything else", list.filter((x) => !lesson(x) && !video(x))),
-    el("p", { className: "hint", textContent: "These are totals. They can’t show who did what, or whether one person opened a lesson ten times." }),
+    el("p", { className: "hint", textContent: "Share is finished out of opened, shown from 5 openings. These are totals. They can’t show who did what, or whether one person opened a lesson ten times." }),
     el("p", {}, el("a", { href: APP + "/today/?count=0", target: "_blank", rel: "noopener", textContent: "Don’t count this device" }), " Open it once on each device you test with, in the browser you use there."));
 }

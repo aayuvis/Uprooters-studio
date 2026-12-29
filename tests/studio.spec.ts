@@ -151,3 +151,17 @@ test("after the first time it connects by itself: a reload stays signed in, and 
   await next.getByRole("button", { name: "Analytics", exact: true }).click(); await expect(next.locator("#who")).toHaveText("Uprooters Club");
   await expect(next.getByRole("heading", { name: "Analytics", exact: true })).toBeVisible();
 });
+
+test("a video for Instagram: the file from Cloudflare and its caption", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.addInitScript(() => { Object.defineProperty(navigator, "canShare", { value: () => true }); Object.defineProperty(navigator, "share", { value: async (d: { files: File[] }) => { (window as unknown as { sent: unknown[] }).sent = [d.files[0].name, d.files[0].type, d.files[0].size]; } }); });
+  await page.goto("/Uprooters-studio/"); await page.getByRole("button", { name: "Videos", exact: true }).click();
+  const one = page.locator("[data-id=toon-coffee]"), get = one.getByRole("button", { name: "Get the video" }), phone = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
+  await one.getByRole("button", { name: "Copy the caption" }).click(); expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("uprootersclub.com");
+  const from = page.waitForRequest(/workers\.dev\/media\/watch\/clip\/toon-coffee\.mp4$/), file = phone ? null : page.waitForEvent("download");
+  await get.click(); await from;
+  if (file) expect((await file).suggestedFilename()).toBe("toon-coffee.mp4");
+  else await expect.poll(() => page.evaluate(() => (window as unknown as { sent?: unknown[] }).sent)).toEqual(["toon-coffee.mp4", "video/mp4", 9453065]);
+  await expect(get).toBeEnabled(); expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  await one.scrollIntoViewIfNeeded(); await one.screenshot({ path: `${process.env.S ?? "test-results"}/ig-${phone ? "p" : "d"}.png` });
+});

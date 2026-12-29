@@ -137,9 +137,29 @@ function paint() {
         el("ul", { className: "hint" }, ...["Tags: " + tags(v).join(", "), "Category: " + (v.kind === "Comedy" ? "Comedy" : "Education"), "Language: English", "Made for kids: No", "AI label: " + (v.ai ? "Yes, because the pictures look real" : v.kind === "Comedy" ? "No, it’s a cartoon" : "No")].map((t) => el("li", { textContent: t }))));
       body.append(row, ed);
     }
+    if (!busy) body.append(insta(v));
     box.append(film(v), body); return box;
   }));
   if (had) document.querySelector(`[data-f="${CSS.escape(had)}"]`)?.focus({ preventScroll: true });
+}
+/** For Instagram and anywhere else: the video through the device's own share sheet, or as a download; and the words to paste. */
+function insta(v) {
+  const get = el("button", { textContent: v.got ? "Ready. Tap to send or save" : "Get the video", onclick: async () => {
+    try {
+      if (!v.got) {
+        get.textContent = "Getting it from Cloudflare"; get.disabled = true;
+        let b = v.file; if (!b) { const r = await fetch(`${MEDIA}${v.id}.mp4`); if (!r.ok) throw new Error(); b = await r.blob(); }
+        const type = (b.type || "video/mp4").split(";")[0]; v.got = new File([b], v.id + (type.includes("webm") ? ".webm" : ".mp4"), { type });
+      }
+      if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [v.got] })) {
+        try { await navigator.share({ files: [v.got] }); } catch (e) { if (e.name === "NotAllowedError") { get.textContent = "Ready. Tap to send or save"; return; } /* it took too long after the tap: one more sends it */ }
+      } else { const a = el("a", { href: URL.createObjectURL(v.got), download: v.got.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10_000); say("Saved to your downloads."); }
+      v.got = null; get.textContent = "Get the video";
+    } catch { v.got = null; get.textContent = "Get the video"; say("The video didn’t load. Try again."); } finally { get.disabled = false; }
+  } });
+  const words = el("button", { textContent: "Copy the caption", onclick: () => navigator.clipboard.writeText(v.desc).then(() => say("Caption copied."), () => say("Your browser blocked copying. Tap again.")) });
+  get.dataset.f = v.id + "get"; words.dataset.f = v.id + "words";
+  return el("div", { className: "row insta", role: "group", ariaLabel: "For Instagram: " + v.title }, el("span", { className: "hint", textContent: "For Instagram" }), get, words);
 }
 /** A cover until it is tapped: ninety players at once would be heavy. The same player is kept, so choosing doesn't lose your place. */
 function film(v) {
