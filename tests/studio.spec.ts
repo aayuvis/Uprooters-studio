@@ -86,7 +86,7 @@ test("refuses a client secret, and says so when a Google box was not ticked", as
 test("results name a winner only after two weeks and 100 views", async ({ page }) => {
   const at = (d: number) => new Date(Date.now() - d * 864e5).toISOString(), v = (id: string, title: string, views: string, d: number): Item => ({ id, snippet: { title, publishedAt: at(d) }, status: { privacyStatus: "public" }, statistics: { viewCount: views } });
   await google(page, { have: [v("a", "Big but skipped", "900", 20), v("b", "Loved", "150", 15), v("c", "Tiny", "9", 14)], rows: [["a", 900, 41, 1], ["b", 150, 88, 6], ["c", 9, 99, 0]] });
-  await connect(page); await expect(page.locator("#who")).toHaveText("Uprooters Club"); await page.getByRole("button", { name: "Results" }).click();
+  await connect(page); await expect(page.locator("#who")).toHaveText("Uprooters Club"); await page.getByRole("button", { name: "Analytics" }).click();
   await expect(page.locator("#advice")).toContainText("“Loved”"); await expect(page.locator("#rn")).toContainText("3 public videos, 1,059 views, 7 new subscribers");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

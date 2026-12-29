@@ -4,6 +4,7 @@ Puts videos on the Uprooters Club YouTube channel, one a day, and shows how they
 
 - `videos.json`: the list, with titles, descriptions and whether each needs YouTube's AI label. Add a video here, with a cover `<id>.jpg`. The film itself is `watch/clip/<id>.mp4` in the app (uprootersclub.com).
 - `record.js`: the Record tab. An idea opens the owner's own Claude with our house style; the answer is pasted back, edited, read off the screen and recorded (upright, 1080 by 1920, our end card added). The take stays in the browser until it is posted.
+- `site.js`: the website’s numbers (Analytics) and what gets used (Usage), from the app’s own server. Switched on once with `usage.sql`, a copy of `supabase/migrations/0003_usage.sql` in the app’s repository; the code it makes stays in the browser.
 - Never put a client secret, key or password here: this repository is public.
 - Test: `npx playwright test` (Google is played by the test; the films come from the live app).
 - Live from the `gh-pages` branch by GitHub Pages (`git push origin main:gh-pages`): https://aayuvis.github.io/Uprooters-studio/

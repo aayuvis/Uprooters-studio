@@ -196,7 +196,7 @@ async function results() {
 }
 
 /* ---------- start ---------- */
-function show(t) { for (const s of ["connect", "videos", "record", "results"]) $(s).hidden = s !== t; document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false")); if (t === "results") results(); scrollTo(0, 0); }
+function show(t) { for (const s of ["connect", "videos", "record", "results", "usage"]) $(s).hidden = s !== t; document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false")); if (t === "results") results(); if (t === "results" || t === "usage") site(); scrollTo(0, 0); }
 document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => show(b.dataset.tab); });
 fetch("videos.json").then((r) => r.json()).then((v) => { let e = {}; try { e = JSON.parse(keep.get("edits") || "{}"); } catch { /* none */ } videos = v.map((x, i) => { const m = e[x.id] ?? {}; return { ...x, ...m, pick: m.pick ?? (m.off || i >= FIRST ? "no" : "plan") }; }); paint(); }).catch(() => say("The video list didn’t load. Reload the page."));
 show("connect"); paint();
