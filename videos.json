@@ -128,6 +128,14 @@
   "sec": 52
  },
  {
+  "id": "toon-career",
+  "title": "Four years waiting for an elevator nobody called",
+  "desc": "Mei works hard. The promotion will come. Did anybody press the button?\n\nAsk your boss: “What would I need to show you for the next job?” Now you have a list, and they know you want it.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 63
+ },
+ {
   "id": "toon-interesting",
   "title": "Your boss said “Interesting!” That’s not a yes.",
   "desc": "Bob called Lena’s idea “interesting,” so she called her mother with the good news. Then Lena baked the question into a cake.\n\n“Interesting” can mean yes, no, or not now. Ask which one: “Good interesting, or not-for-us interesting?”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
@@ -190,6 +198,14 @@
   "ai": false,
   "kind": "Comedy",
   "sec": 54
+ },
+ {
+  "id": "toon-clarity",
+  "title": "“Are we on track?” So. In January…",
+  "desc": "Bob asked a yes-or-no question. Arjun started in January. They are still in January.\n\nAnswer first, reasons after. If they want the story, they’ll ask.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 61
  },
  {
   "id": "toon-circle",
@@ -256,6 +272,14 @@
   "sec": 70
  },
  {
+  "id": "toon-ownership",
+  "title": "He said “I’ll try.” So the boss moved in.",
+  "desc": "Kenji said he’d try to have it by Friday. Now Bob is living at his desk.\n\nSay the day, and mean it. If it’s going to be late, tell them before they ask.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 74
+ },
+ {
   "id": "toon-orgchart",
   "title": "Who really runs the office? Not Bob.",
   "desc": "Kenji needs a room. The president says, “Ask Dana.” So does everybody else.\n\nThe chart shows who reports to whom. Ask a teammate, “Who really gets this done here?”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
@@ -318,6 +342,14 @@
   "ai": false,
   "kind": "Comedy",
   "sec": 69
+ },
+ {
+  "id": "toon-tone",
+  "title": "“It is bad.” True. It’s still a brick.",
+  "desc": "Brad made ten pages. Lena told him the truth, and it landed on his head.\n\nSay what works, then the hard part. Talk about the work, not the person.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 62
  },
  {
   "id": "toon-skip",
@@ -384,6 +416,14 @@
   "sec": 45
  },
  {
+  "id": "toon-visibility",
+  "title": "Sales went up. The weather got the credit.",
+  "desc": "Arjun did the work. Nobody could see him.\n\nYour work can’t talk. “We built it. I ran the launch.” Both are true, and now they know both.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 60
+ },
+ {
   "id": "toon-camera",
   "title": "A professional, from the waist up",
   "desc": "It’s a big client call with the cameras on. Bob is a forehead, and Brad forgot something important.\n\nPut the light in front of you and the camera at eye level. And wear pants.\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
@@ -446,6 +486,14 @@
   "ai": true,
   "kind": "Lesson",
   "sec": 35
+ },
+ {
+  "id": "toon-voice",
+  "title": "She had a brilliant idea. She told the car.",
+  "desc": "Mei had the answer in the parking lot. The meeting was over by then.\n\nSpeak in the first ten minutes. If somebody cuts you off: “Let me finish the thought.”\n\nMore short lessons on how American work really works: uprootersclub.com\n\nCharacters are made up. Voices made with AI.\n\n#worklife #office #comedy",
+  "ai": false,
+  "kind": "Comedy",
+  "sec": 62
  },
  {
   "id": "toon-vacation",
